@@ -449,6 +449,35 @@ def Screech(t, T):
     return d
 
 
+def golpe(t, t0):
+    """Picotazo: se echa atras (preparacion), golpe seco hacia abajo y vuelve con rebote."""
+    return K(t, (t0 - 0.14, 0), (t0 - 0.05, -0.35), (t0, 1.0, "o"), (t0 + 0.07, 0.85), (t0 + 0.2, 0))
+
+
+@clip(1.0, loop=True)
+def Peck(t, T):
+    """0.9.8: sabotaje (cultivos, espantapajaros, casa). Suspendido muy inclinado, aleteo corto y dos picotazos
+    exagerados por ciclo para que se lea bien desde lejos: todo el cuerpo acompana al golpe."""
+    d = {}
+    f = 2 * t / T
+    s = max(golpe(t, 0.22), golpe(t, 0.66))
+    cuerpo(d, 44 + 16 * s, mira=12 - 14 * s)
+    aleteo(d, f, 36 - 10 * max(s, 0), media=18, recoge=0.5, tuerce=-6)
+    bote(d, f, 0.018)
+    suma(d, "chest", (8 * s, 0, 0))
+    suma(d, "neck_01", (15 * s, 0, 0))
+    suma(d, "neck_02", (22 * s, 0, 0))
+    suma(d, "head", (24 * s, 0, 0))
+    d["jaw"] = 26 * max(s, 0)
+    d["crest"] = 28 * max(s, 0) - 6 * min(s, 0)
+    d["fan"] = 24
+    suma(d, "tail_01", (-30 + 12 * s, 0, 0))
+    d["root_l"] = (0, -0.03 * s, -0.04 * max(s, 0))
+    patas_colgando(d, 44 + 16 * s, abre=0.8, garra=-12, delante=-6)
+    d["eye"] = 1 - 0.2 * max(s, 0)
+    return d
+
+
 # ---------------------------------------------------------------- derribo
 @clip(0.4)
 def Shot(t, T):

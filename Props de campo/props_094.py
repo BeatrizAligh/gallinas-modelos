@@ -31,7 +31,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SOLO = next((set(a.split("=", 1)[1].split(",")) for a in argv if a.startswith("solo=")), None)
 VISTAS = next((a.split("=", 1)[1] for a in argv if a.startswith("vistas=")), None)
-GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos"]
+GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente"]
 FPS = 30
 TOPE_P999, TOPE_MAX = 0.06, 0.15   # estiramiento de aristas permitido (6 % casi todas, 15 % la peor)
 RESUMEN = []
@@ -1001,6 +1001,35 @@ def g_nuevos():
     for k, (f, png) in CARTELES.items():
         if quiere(k):
             estatico(k, P("Carteles", "Carteles", f), P("Carteles", "Carteles", png), P("Carteles", "Animados", f"{k}_LOD.fbx"), [5000, 2000, 800])
+
+
+# ------------------------------------------------------------------ 0.9.8: hierbas altas y setas (decoración)
+
+def viento_hongo(t, T):
+    """Las setas casi no se mueven: un vaivén blando del sombrero (cartoon), como si respiraran."""
+    return {"Tallo_1": (ondas(0.35, 0.0, T, t), 0, ondas(0.25, 1.2, T, t)),
+            "Tallo_2": (ondas(0.9, -0.6, T, t), 0, ondas(0.7, 0.5, T, t))}
+
+
+def g_ambiente():
+    for n in range(1, 10):
+        f = P("Hierba alta", "Hierba alta", f"Planta {n}.fbx")
+        png = P("Hierba alta", "Textura", f"planta {n}.png")
+        if not os.path.exists(f) or (SOLO and f"HierbaAlta{n}" not in SOLO): continue
+        if not os.path.exists(png):
+            print("SIN TEXTURA, fuera:", f); continue
+        planta(f"HierbaAlta{n}", f, png, P("Hierba alta", "Animados", f"HierbaAlta{n}_anim.fbx"), [0.05, 0.35, 0.65],
+               [(0.03, 0.55), (0.22, 0.95), (0.45, 1.25)],
+               [("Idle_Viento", 3.4, viento_maiz(1.5), True), ("Sacudida", 0.9, sacudida_maiz, False)], [4000, 1800, 900])
+    for n in range(1, 10):
+        f = P("Hongos", "Hongos", f"Hongo {n}.fbx")
+        png = P("Hongos", "Textura", f"Hongo {n}.png")
+        if not os.path.exists(f) or (SOLO and f"Hongo{n}" not in SOLO): continue
+        if not os.path.exists(png):
+            print("SIN TEXTURA, fuera:", f); continue
+        planta(f"Hongo{n}", f, png, P("Hongos", "Animados", f"Hongo{n}_anim.fbx"), [0.0, 0.4],
+               [(-0.05, 0.6), (0.3, 1.1)],
+               [("Idle_Viento", 4.5, viento_hongo, True), ("Sacudida", 0.8, sacudida(2.0, 3.5), False)], [4000, 1800, 800])
 
 
 for g in GRUPOS:
