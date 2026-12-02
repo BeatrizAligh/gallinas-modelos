@@ -22,6 +22,8 @@ Clips (30 fps):
   carretilla, nido estáticos (sólo LODs).
   finales (0.9.5)  abrevadero, candado, escaleras, nidos, remolque, silo: LODs. Pozo (cubo) y Gallinero (farol): Idle 4/3 s.
   arboles (0.9.5)  Idle_Viento (6 s, bucle). Raiz fija -> Tronco (se dobla en el tronco, que es estrecho) -> Copa.
+  decoracion (1.1.2) Heno 1-7, Canasta, Huerta: LODs. Materas 1-3, 5-9: maceta fija, plantas Idle_Viento (4 s) + Sacudida.
+                   Matera 4 (cesta colgante): Idle (péndulo de 4 s alrededor del gancho de arriba).
 """
 import bpy, bmesh, sys, os, math, glob
 import numpy as np
@@ -31,7 +33,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SOLO = next((set(a.split("=", 1)[1].split(",")) for a in argv if a.startswith("solo=")), None)
 VISTAS = next((a.split("=", 1)[1] for a in argv if a.startswith("vistas=")), None)
-GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente"]
+GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion"]
 FPS = 30
 TOPE_P999, TOPE_MAX = 0.06, 0.15   # estiramiento de aristas permitido (6 % casi todas, 15 % la peor)
 RESUMEN = []
@@ -1030,6 +1032,47 @@ def g_ambiente():
         planta(f"Hongo{n}", f, png, P("Hongos", "Animados", f"Hongo{n}_anim.fbx"), [0.0, 0.4],
                [(-0.05, 0.6), (0.3, 1.1)],
                [("Idle_Viento", 4.5, viento_hongo, True), ("Sacudida", 0.8, sacudida(2.0, 3.5), False)], [4000, 1800, 800])
+
+
+# ------------------------------------------------------------------ 1.1.2: decoración del equipo (heno, canasta, huerta, materas)
+
+# Altura (fracción del alto) del borde de cada maceta: por debajo queda fijo, por encima se mece.
+BORDE_MATERA = {1: 0.50, 2: 0.50, 3: 0.45, 5: 0.55, 6: 0.45, 7: 0.55, 8: 0.50, 9: 0.55}
+AMP_MATERA = {2: 0.75}  # la jardinera ancha: menos giro (el borde lejano se desplaza más por grado)
+
+
+def escala_pose(fn, k):
+    if k == 1.0:
+        return fn
+    def g(t, T):
+        return {b: tuple(x * k for x in r) for b, r in fn(t, T).items()}
+    return g
+
+
+def g_decoracion():
+    def quiere(n): return not SOLO or n in SOLO
+    for n in range(1, 8):
+        if quiere(f"Heno{n}"):
+            estatico(f"Heno{n}", P("Heno", "Heno", f"Heno {n}.fbx"), P("Heno", "Textura", f"Heno {n}.png"),
+                     P("Heno", "Animados", f"Heno{n}_LOD.fbx"), [5000, 2000, 800])
+    if quiere("Canasta"):
+        estatico("Canasta", P("Canasta", "Canasta.fbx"), P("Canasta", "Canasta Textura.png"), P("Canasta", "Animados", "Canasta_LOD.fbx"), [5000, 2000, 800])
+    if quiere("Huerta"):
+        estatico("Huerta", P("Huerta", "Huerta", "Huerta.fbx"), P("Huerta", "Textura", "Huerta Textura.png"), P("Huerta", "Animados", "Huerta_LOD.fbx"), [6000, 2400, 1000])
+    for n, r in BORDE_MATERA.items():
+        if not quiere(f"Matera{n}"):
+            continue
+        p2 = r + 0.3 * (1 - r)
+        planta(f"Matera{n}", P("Materas", "Materas", f"Matera {n}.fbx"), P("Materas", "Textura", f"Matera {n}.png"),
+               P("Materas", "Animados", f"Matera{n}_anim.fbx"), [r, p2], [(r - 0.03, p2), (p2 - 0.05, 1.08)],
+               [("Idle_Viento", 4.0, escala_pose(viento_arbusto, AMP_MATERA.get(n, 1.0)), True),
+                ("Sacudida", 0.9, escala_pose(sacudida(2.5, 4.0), AMP_MATERA.get(n, 1.0)), False)], [5000, 2000, 800])
+    if quiere("Matera4"):
+        # Cesta colgante: toda la pieza se balancea, rígida, alrededor del gancho (arriba en el centro).
+        f = P("Materas", "Materas", "Matera 4.fbx")
+        nueva_escena(); H = float(coords(importar(f, P("Materas", "Textura", "Matera 4.png"), "tmp"))[:, 2].max())
+        colgante("Matera4", f, P("Materas", "Textura", "Matera 4.png"), P("Materas", "Animados", "Matera4_anim.fbx"), [5000, 2000, 800],
+                 [("Cesta", (-5, -5, -1), (5, 5, H + 1), (0.0, 0.0, H * 0.97), 3.0, 4.0)])
 
 
 for g in GRUPOS:
