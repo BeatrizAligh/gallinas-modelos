@@ -32,6 +32,9 @@ AJUSTES = {
     'AbueloTomas': dict(wrist=0.298),   # puño hasta 0.285
     'Rosa': dict(wrist=0.277),          # puño hasta 0.265
     'Chema': dict(wrist=0.282),         # puño hasta 0.265
+    # Nacho (modelo final 1.1.2): puño crema 0.211-0.259 y guante con caña corta; la muñeca, en lo más estrecho del
+    # guante (0.29-0.31). Codo antes del puño (dobla la manga de cuadros, no el puño). Con los arreglos de Lola.
+    'Nacho': dict(wrist=0.290, elbow=0.195, bajo_brazo=True, sisa=True, capas=True, sin_choques=True),
 }
 
 

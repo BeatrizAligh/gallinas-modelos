@@ -1447,7 +1447,7 @@ UPPER = ['Carry', 'Throw', 'NetSwing', 'Grab', 'Push', 'Hammer', 'GunDraw', 'Gun
 # monta (SceneBuilder: red en Idle, escopeta en GunAim, martillo en el punto más bajo de Hammer, tarro en HoneyCarry).
 # El cuerpo (que no se ve) se desplaza lo que haga falta para que los brazos chibi lleguen: así el antebrazo entra desde
 # abajo/la esquina, lejos de la cámara, y la mano y la herramienta quedan por encima de la barra de botones.
-FP_ALTO = {'Paco': 1.89, 'Lola': 1.78, 'AbueloTomas': 1.76, 'Rosa': 1.67, 'Chema': 1.65}   # = FarmerArt.Models (m)
+FP_ALTO = {'Paco': 1.89, 'Lola': 1.78, 'AbueloTomas': 1.76, 'Rosa': 1.67, 'Chema': 1.65, 'Nacho': 1.87}   # = FarmerArt.Models (m)
 FP_S = FP_ALTO.get(NAME, 1.75) / H                       # metros del juego por unidad del modelo
 _HEAD_Z = J['Head'][0].z
 FP_EYE = Vector((0.0, sy - 0.06 / FP_S, _HEAD_Z + (H - _HEAD_Z) * 0.38))   # cámara (SceneBuilder.eyeHeight + SetEyeHeight)
