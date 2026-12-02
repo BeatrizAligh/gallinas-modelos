@@ -24,6 +24,9 @@ Clips (30 fps):
   arboles (0.9.5)  Idle_Viento (6 s, bucle). Raiz fija -> Tronco (se dobla en el tronco, que es estrecho) -> Copa.
   decoracion (1.1.2) Heno 1-7, Canasta, Huerta: LODs. Materas 1-3, 5-9: maceta fija, plantas Idle_Viento (4 s) + Sacudida.
                    Matera 4 (cesta colgante): Idle (péndulo de 4 s alrededor del gancho de arriba).
+  granja (1.1.2)   Casa del granjero + casa dañada (mismo centro que la buena, para cambiar una por otra sin salto),
+                   árbol seco (el del nido del gavilán) y bidón: LODs. La casa dañada vino con la textura de la buena:
+                   mientras el equipo no suba la suya se hornea una provisional proyectando la buena sobre su malla.
 """
 import bpy, bmesh, sys, os, math, glob
 import numpy as np
@@ -33,7 +36,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SOLO = next((set(a.split("=", 1)[1].split(",")) for a in argv if a.startswith("solo=")), None)
 VISTAS = next((a.split("=", 1)[1] for a in argv if a.startswith("vistas=")), None)
-GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion"]
+GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion", "granja"]
 FPS = 30
 TOPE_P999, TOPE_MAX = 0.06, 0.15   # estiramiento de aristas permitido (6 % casi todas, 15 % la peor)
 RESUMEN = []
@@ -1073,6 +1076,90 @@ def g_decoracion():
         nueva_escena(); H = float(coords(importar(f, P("Materas", "Textura", "Matera 4.png"), "tmp"))[:, 2].max())
         colgante("Matera4", f, P("Materas", "Textura", "Matera 4.png"), P("Materas", "Animados", "Matera4_anim.fbx"), [5000, 2000, 800],
                  [("Cesta", (-5, -5, -1), (5, 5, H + 1), (0.0, 0.0, H * 0.97), 3.0, 4.0)])
+
+
+# ------------------------------------------------------------------ 1.1.2: casa, árbol seco y bidones
+
+def caja(fbx):
+    """Caja (min, max) de la malla del FBX en coordenadas del mundo, sin recentrar."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=fbx)
+    nuevos = [o for o in bpy.data.objects if o not in antes]
+    co = np.concatenate([np.array([(o.matrix_world @ v.co)[:] for v in o.data.vertices]) for o in nuevos if o.type == "MESH"])
+    for o in nuevos:
+        bpy.data.objects.remove(o)
+    return co.min(0), co.max(0)
+
+
+def estatico_como(nombre, fbx, png, salida, objetivos, ref):
+    """Como estatico() pero centrado con la caja de otro FBX (ref): dos estados del mismo edificio quedan superpuestos."""
+    nueva_escena()
+    lo_r, hi_r = caja(ref)
+    lo_s, hi_s = caja(fbx)
+    src = importar(fbx, png, nombre)
+    d = Vector((((lo_s[0] + hi_s[0]) - (lo_r[0] + hi_r[0])) / 2, ((lo_s[1] + hi_s[1]) - (lo_r[1] + hi_r[1])) / 2, lo_s[2] - lo_r[2]))
+    src.data.transform(Matrix.Translation(d))
+    print(f"ALINEADO {nombre} con {os.path.basename(ref)}: desplazado {tuple(round(x, 4) for x in d)}")
+    lods = [lod(src, f"{nombre}_LOD{i}", obj) for i, obj in enumerate(objetivos)]
+    src.hide_set(True); src.hide_render = True
+    RESUMEN.append(f"{nombre}: tamaño {tuple(round(x, 3) for x in src.dimensions)}, tris {tris(src)} -> {[tris(o) for o in lods]}")
+    exportar(lods, salida, anim=False)
+    vista(nombre, lods)
+
+
+def hornear_desde(dst_fbx, src_fbx, src_png, out_png, lado=2048):
+    """Textura para dst (con sus UV) proyectando el color de src (misma forma, otra malla) en Cycles."""
+    nueva_escena()
+    def cargar(fbx):
+        antes = set(bpy.data.objects)
+        bpy.ops.import_scene.fbx(filepath=fbx)
+        ms = [o for o in bpy.data.objects if o not in antes and o.type == "MESH"]
+        for o in [o for o in bpy.data.objects if o not in antes and o.type != "MESH"]:
+            bpy.data.objects.remove(o)
+        o = ms[0]
+        o.data.transform(o.matrix_world); o.matrix_world = Matrix.Identity(4)
+        return o
+    dst, src = cargar(dst_fbx), cargar(src_fbx)
+    ms = bpy.data.materials.new("src"); ms.use_nodes = True
+    ti = ms.node_tree.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(src_png)
+    ms.node_tree.links.new(ti.outputs["Color"], next(n for n in ms.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"])
+    src.data.materials.clear(); src.data.materials.append(ms)
+    img = bpy.data.images.new("horneado", lado, lado)
+    img.generated_color = (0.42, 0.27, 0.15, 1.0)     # madera: lo que no encuentre en la buena (astillas, huecos)
+    md = bpy.data.materials.new("dst"); md.use_nodes = True
+    nd = md.node_tree.nodes.new("ShaderNodeTexImage"); nd.image = img
+    md.node_tree.nodes.active = nd
+    dst.data.materials.clear(); dst.data.materials.append(md)
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"; sc.cycles.samples = 4; sc.cycles.device = "CPU"
+    bk = sc.render.bake
+    bk.use_selected_to_active = True; bk.cage_extrusion = 0.01; bk.max_ray_distance = 0.06; bk.margin = 16
+    bpy.ops.object.select_all(action="DESELECT")
+    src.select_set(True); dst.select_set(True)
+    bpy.context.view_layer.objects.active = dst
+    bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"})
+    img.filepath_raw = out_png; img.file_format = "PNG"; img.save()
+    print("HORNEADO", out_png)
+
+
+def g_granja():
+    def quiere(n): return not SOLO or n in SOLO
+    casa = P("Casa_del_granjero", "Casa_granjero.fbx")
+    casa_png = P("Casa_del_granjero", "Color_casa_Granjero.png")          # (Casa_granjero.png no encaja con ninguna)
+    rota = P("Casa_del_granjero", "Casa_granjero_dañada.fbx")
+    rota_png = P("Casa_del_granjero", "Casa_granjero_dañada_provisional.png")
+    if quiere("Casa"):
+        estatico("Casa", casa, casa_png, P("Casa_del_granjero", "Animados", "Casa_LOD.fbx"), [9000, 4000, 1900])
+    if quiere("CasaDanada"):
+        if not os.path.exists(rota_png):
+            hornear_desde(rota, casa, casa_png, rota_png)
+        estatico_como("CasaDanada", rota, rota_png, P("Casa_del_granjero", "Animados", "CasaDanada_LOD.fbx"), [10000, 4500, 2000], casa)
+    if quiere("ArbolSeco"):
+        estatico("ArbolSeco", P("Arbol seco", "Arbol seco.fbx"), P("Arbol seco", "mesh-color.png"),
+                 P("Arbol seco", "Animados", "ArbolSeco_LOD.fbx"), [8000, 3500, 1500])
+    if quiere("Bidon"):
+        # Un modelo y tres colores (part_006-color, (1), (2)): el juego pone la textura que toque a cada uno.
+        estatico("Bidon", P("Bidones", "bidones.fbx"), P("Bidones", "part_006-color.png"), P("Bidones", "Animados", "Bidon_LOD.fbx"), [3000, 1200, 500])
 
 
 for g in GRUPOS:
