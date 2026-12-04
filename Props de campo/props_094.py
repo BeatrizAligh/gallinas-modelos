@@ -27,6 +27,10 @@ Clips (30 fps):
   granja (1.1.2)   Casa del granjero + casa dañada (mismo centro que la buena, para cambiar una por otra sin salto),
                    árbol seco (el del nido del gavilán) y bidón: LODs. La casa dañada vino con la textura de la buena:
                    mientras el equipo no suba la suya se hornea una provisional proyectando la buena sobre su malla.
+  granero (1.2)    Granero (cuerpo, LODs) + puertas (rig de 2 bisagras, centradas con la caja del granero para ir encima):
+                   Idle (cerradas, tiemblan con el viento, 4 s) y Sacudida (se entreabren de golpe y vuelven, 1,4 s).
+                   Cada hoja con su textura (A = Puerta_Granero-color, B = Puerta_Granero_2-color).
+  madera (1.2)     Comedero, Maderos 1-5, Tocones 1-9, Troncos 1-9, Barriles 1-7: LODs.
 """
 import bpy, bmesh, sys, os, math, glob
 import numpy as np
@@ -36,7 +40,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SOLO = next((set(a.split("=", 1)[1].split(",")) for a in argv if a.startswith("solo=")), None)
 VISTAS = next((a.split("=", 1)[1] for a in argv if a.startswith("vistas=")), None)
-GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion", "granja"]
+GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion", "granja", "granero", "madera"]
 FPS = 30
 TOPE_P999, TOPE_MAX = 0.06, 0.15   # estiramiento de aristas permitido (6 % casi todas, 15 % la peor)
 RESUMEN = []
@@ -1160,6 +1164,99 @@ def g_granja():
     if quiere("Bidon"):
         # Un modelo y tres colores (part_006-color, (1), (2)): el juego pone la textura que toque a cada uno.
         estatico("Bidon", P("Bidones", "bidones.fbx"), P("Bidones", "part_006-color.png"), P("Bidones", "Animados", "Bidon_LOD.fbx"), [3000, 1200, 500])
+
+
+# ------------------------------------------------------------------ 1.2: granero (puertas con bisagras) y madera
+
+def puertas_granero(fbx, png_a, png_b, ref, salida):
+    """Las dos hojas de la puerta del granero, con el centro de la caja del granero (ref) para ir encima de él en el juego.
+    Hueso por hoja en su bisagra (borde exterior, abajo); se giran alrededor del eje vertical hacia fuera (-y)."""
+    nueva_escena()
+    lo_r, hi_r = caja(ref)
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=fbx)
+    ms = sorted([o for o in bpy.data.objects if o not in antes and o.type == "MESH"], key=lambda o: o.name)
+    for o in [o for o in bpy.data.objects if o not in antes and o.type != "MESH"]:
+        bpy.data.objects.remove(o)
+    t = Matrix.Translation((-(lo_r[0] + hi_r[0]) / 2, -(lo_r[1] + hi_r[1]) / 2, -lo_r[2]))
+    hojas = []
+    for o, png, letra in zip(ms, (png_a, png_b), "AB"):
+        o.data.transform(t @ o.matrix_world); o.matrix_world = Matrix.Identity(4)
+        o.name = o.data.name = f"Puerta{letra}"
+        mat = bpy.data.materials.new(f"Puerta{letra}"); mat.use_nodes = True
+        ti = mat.node_tree.nodes.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(png)
+        mat.node_tree.links.new(ti.outputs["Color"], next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"])
+        o.data.materials.clear(); o.data.materials.append(mat)
+        hojas.append(o)
+    # Cada hoja conserva su textura (A = Puerta_Granero_1, B = Puerta_Granero_2); la bisagra va en su borde exterior.
+    pivs, signos = [], []
+    for o in hojas:
+        c = coords(o)
+        izq = c[:, 0].mean() < 0
+        pivs.append((float(c[:, 0].min() if izq else c[:, 0].max()), float(c[:, 1].mean()), float(c[:, 2].min())))
+        signos.append(-1.0 if izq else 1.0)
+    piv_a, piv_b = pivs
+    print(f"BISAGRAS A {tuple(round(x, 3) for x in piv_a)} ({'izq' if signos[0] < 0 else 'der'})  B {tuple(round(x, 3) for x in piv_b)}")
+    arm = esqueleto("GraneroPuertas", [("Raiz", None, (0, 0, 0), (0, 0, 0.1)),
+                                       ("HojaA", "Raiz", piv_a, (piv_a[0], piv_a[1], piv_a[2] + 0.3)),
+                                       ("HojaB", "Raiz", piv_b, (piv_b[0], piv_b[1], piv_b[2] + 0.3))])
+    lods = []
+    for o, h in zip(hojas, ("HojaA", "HojaB")):
+        for i, obj in enumerate([1000, 500, 250]):
+            l = lod(o, f"{o.name}_LOD{i}", obj)
+            pesar(l, arm, {h: np.ones(len(l.data.vertices))})
+            lods.append(l)
+        o.hide_set(True); o.hide_render = True
+
+    # hacia fuera: la hoja izquierda gira en -y del hueso, la derecha en +y (eje del hueso = vertical)
+    sa, sb = signos
+    def idle(t, T):
+        w = 2 * math.pi / T
+        a = 0.5 + 0.5 * math.sin(w * t)
+        b = 0.5 + 0.5 * math.sin(w * t + 2.1)
+        return {"HojaA": (0, 0.9 * a * sa, 0), "HojaB": (0, 0.9 * b * sb, 0)}
+
+    def sacudida(t, T):
+        k = math.exp(-3.0 * t) * abs(math.sin(math.pi * t / 0.55))
+        k2 = math.exp(-3.0 * max(0.0, t - 0.06)) * abs(math.sin(math.pi * max(0.0, t - 0.06) / 0.55))
+        return {"HojaA": (0, 38.0 * k * sa, 0), "HojaB": (0, 34.0 * k2 * sb, 0)}
+    acts = [clip(arm, "Idle", 4.0, idle), clip(arm, "Sacudida", 1.4, sacudida, bucle=False)]
+    revisar("GraneroPuertas", lods[0], arm, acts)
+    RESUMEN.append(f"GraneroPuertas: bisagras A {tuple(round(x, 3) for x in piv_a)} B {tuple(round(x, 3) for x in piv_b)}, "
+                   f"LODs {[tris(o) for o in lods]}, clips Idle 4 s, Sacudida 1,4 s")
+    arm.animation_data.action = acts[0]
+    exportar([arm] + lods, salida)
+    vista("GraneroPuertas", lods[0::3], arm, acts[1], frame=8, extra="_abiertas")
+
+
+def g_granero():
+    def quiere(n): return not SOLO or n in SOLO
+    cuerpo = P("Granero", "Granero_SP.fbx")
+    if quiere("Granero"):
+        estatico("Granero", cuerpo, P("Granero", "Granero-color.png"), P("Granero", "Animados", "Granero_LOD.fbx"), [9000, 4000, 1900])
+    if quiere("GraneroPuertas"):
+        puertas_granero(P("Granero", "Granero_Puertas.fbx"), P("Granero", "Puerta_Granero-color.png"),
+                        P("Granero", "Puerta_Granero_2-color.png"), cuerpo, P("Granero", "Animados", "GraneroPuertas_anim.fbx"))
+
+
+def g_madera():
+    def quiere(n): return not SOLO or n in SOLO
+    if quiere("Comedero"):
+        estatico("Comedero", P("Comedero", "Comedero.fbx"), P("Comedero", "Textura comedero.png"), P("Comedero", "Animados", "Comedero_LOD.fbx"), [6000, 2400, 1000])
+    for n in range(1, 6):
+        if quiere(f"Madero{n}"):
+            estatico(f"Madero{n}", P("Maderos", "Maderos", f"Madero {n}.fbx"), P("Maderos", "Textura", f"Madera {n}.png"),
+                     P("Maderos", "Animados", f"Madero{n}_LOD.fbx"), [3000, 1200, 500] if n == 5 else [5000, 2000, 800])
+    for n in range(1, 10):
+        if quiere(f"Tocon{n}"):
+            estatico(f"Tocon{n}", P("Tocones", f"{n}_tocon.fbx"), P("Tocones", f"Color-{n}_tocon.png"), P("Tocones", "Animados", f"Tocon{n}_LOD.fbx"), [1500, 700, 300])
+        if quiere(f"Tronco{n}"):
+            png = P("Troncos", f"Color-{n}_tronco.png")
+            if not os.path.exists(png): png = P("Troncos", f"Color- {n}_tronco.png")
+            estatico(f"Tronco{n}", P("Troncos", f"{n}_tronco.fbx"), png, P("Troncos", "Animados", f"Tronco{n}_LOD.fbx"), [2500, 1000, 400])
+    for n in range(1, 8):
+        if quiere(f"Barril{n}"):
+            estatico(f"Barril{n}", P("barril", f"{n}_barril.fbx"), P("barril", f"Color-{n}_barril.png"), P("barril", "Animados", f"Barril{n}_LOD.fbx"), [3000, 1200, 500])
 
 
 for g in GRUPOS:
