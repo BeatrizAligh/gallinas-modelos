@@ -660,6 +660,28 @@ def Taunt(t, T):
     return d
 
 
+@clip(2.0, loop=True)
+def Cobijar(t, T):
+    """Mama gallina (1.3, usuaria: "la gallina debe abrir las alas y los pollitos se quedan dentro de las alas"): se
+    agacha un poco, esponjada, y abre las dos alas hacia los lados y hacia abajo como una tienda, con las puntas casi en
+    el suelo; respira y las alas laten despacio. Va en la capa de arriba del cuerpo: puede andar asi."""
+    d = {}
+    u = t / T
+    b = sin(TAU * u)
+    lat = sin(TAU * u * 2)
+    d["scale"] = 1.05 + 0.012 * b
+    d["spine"] = (6 + 1.5 * b, 0, 0)
+    d["neck_01"] = (-8, 0, 0)
+    d["neck_02"] = (-6 + 1.2 * b, 0, 0)
+    d["head"] = (10, 0, 4 * sin(TAU * u))
+    # abre = hacia fuera, gira < 0 = las alas bajan pegadas a los lados (capa hasta casi el suelo), punta = curva abajo
+    alas(d, 55 + 3 * lat, 30, -60 + 2 * lat, -10 + 4 * lat)
+    d["tail"] = (10, 0, 0)
+    d["fan"] = 0.75
+    d["eye"] = min(parpadeo(t, 0.7), 1.0)
+    return d
+
+
 # ---------------------------------------------------------------- presentacion del juego
 @clip(4.2)
 def Intro(t, T):
