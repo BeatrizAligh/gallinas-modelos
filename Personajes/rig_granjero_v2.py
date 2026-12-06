@@ -1378,6 +1378,68 @@ def Hammer(t):
     return p
 
 
+# ---------------- labores (1.3, usuaria: "animaciones de labores: picar, remover, farmear, servir... para todos los modos")
+@clip(0.42, True)
+def Chop(t):
+    """Picar en la tabla: el cuchillo sube y baja rápido con la derecha; la izquierda sujeta lo que se corta."""
+    k = K(t, (0, 0.1), (0.45, 1), (0.62, -0.05), (0.75, 0.05), (1, 0.1))
+    p = upper().torso(spine=(16, 4, 0), chest=(8 - 3 * k, 3, 0), head=(-4 + 2 * k, -4, 0))
+    p.arm('R', (D(0.85, 0.3, -0.42) * (1 - k) + D(0.6, 0.35, 0.2) * k).normalized(),
+          (D(0.95, -0.25, -0.45) * (1 - k) + D(0.5, -0.2, 0.8) * k).normalized(), palm=PALM_IN, curl=0.95,
+          wrist=-12 * k + 6 * (1 - k))
+    p.arm('L', D(0.8, 0.0, -0.5), D(0.85, -0.55, -0.3), palm=PALM_DOWN, curl=0.15 + S(t, 0.05))
+    return p
+
+
+@clip(1.1, True)
+def Stir(t):
+    """Remover la olla: la derecha da vueltas con la cuchara, el cuerpo acompaña; la izquierda sujeta el borde."""
+    a = t * 2 * math.pi
+    cx, cy = math.cos(a), math.sin(a)
+    p = upper().torso(spine=(12, 6 * cx, 2 * cy), chest=(5, 9 * cx, 0), head=(-2, -6 * cx, 0))
+    p.arm('R', D(0.75 + 0.3 * cy, 0.3 + 0.35 * cx, -0.45), D(0.75 + 0.45 * cy, -0.3 + 0.6 * cx, -0.5),
+          palm=PALM_IN, curl=0.9, wrist=8 + 10 * cx)
+    p.arm('L', D(0.7, 0.05, -0.55), D(0.75, -0.6, -0.35), palm=PALM_DOWN, curl=0.55)
+    return p
+
+
+@clip(0.9, True)
+def Knead(t):
+    """Amasar (también ordeñar y moler a mano): las dos manos empujan hacia abajo y adelante, alternadas."""
+    p = upper().torso(spine=(20 + S(t * 2, 3), 0, S(t, 2)), chest=(8, S(t, 5), 0), head=(-8, 0, 0))
+    for side, o in (('R', 0.0), ('L', 0.5)):
+        k = 0.5 + 0.5 * S(t + o)
+        p.arm(side, (D(0.9, 0.2, -0.1) * (1 - k) + D(0.95, 0.15, -0.45) * k).normalized(),
+              (D(0.9, -0.3, 0.05) * (1 - k) + D(0.8, -0.2, -0.65) * k).normalized(), palm=PALM_DOWN,
+              curl=0.25 + 0.4 * k, wrist=30 * k, protract=6 * k)
+    return p
+
+
+@clip(1.0, True)
+def Farm(t):
+    """Cultivar con la azada: sube las dos manos juntas por encima del hombro, golpea la tierra inclinándose y tira."""
+    k = K(t, (0, 0), (0.4, 1), (0.55, -0.1), (0.75, 0.0), (1, 0))      # 1 = arriba, 0/negativo = clavada en la tierra
+    dn = max(0.0, 0.3 - k)
+    p = upper().torso(spine=(26 - 14 * k, 8, 0), chest=(14 - 10 * k + 6 * dn, 6 - 4 * k, 0), head=(-10 + 6 * k, -6, 0))
+    # Arriba, las manos van junto al hombro derecho (no delante de la cara).
+    p.arm('R', (D(0.8, 0.2, -0.55) * (1 - k) + D(0.25, 0.8, 0.55) * k).normalized(),
+          (D(0.95, -0.3, -0.35) * (1 - k) + D(0.3, 0.35, 0.9) * k).normalized(), palm=PALM_IN, curl=0.95, wrist=-10 * k)
+    p.arm('L', (D(0.85, -0.05, -0.55) * (1 - k) + D(0.6, -0.45, 0.65) * k).normalized(),
+          (D(0.9, -0.6, -0.15) * (1 - k) + D(0.35, -0.75, 0.55) * k).normalized(), palm=PALM_IN, curl=0.95)
+    return p
+
+
+@clip(0.8)
+def Serve(t):
+    """Servir: adelanta el plato con las dos manos (palmas arriba), una pequeña reverencia y vuelve."""
+    k = K(t, (0, 0), (0.35, 1), (0.7, 1), (1, 0))
+    p = upper().torso(spine=(4 + 12 * k, 0, 0), chest=(2 + 6 * k, 0, 0), head=(-2 + 8 * k, 0, 0))
+    for side in 'LR':
+        p.arm(side, mix(D(0.55, 0.45, -0.7), D(0.95, 0.25, -0.25), k), mix(D(0.7, -0.7, 0.15), D(0.95, -0.25, 0.05), k),
+              palm=PALM_UP, curl=0.25, wrist=-8 * k, protract=10 * k)
+    return p
+
+
 GUN_HIP = (D(0.2, 0.45, -0.9), D(0.8, -0.3, -0.5))
 GUN_AIM_R = (D(0.7, 0.6, -0.15), D(0.85, -0.5, 0.15))
 GUN_AIM_L = (D(0.9, -0.1, -0.3), D(0.9, -0.4, 0.05))       # la izquierda sujeta el cañón por delante
@@ -1438,7 +1500,8 @@ def HoneyCarry(t):
     return p
 
 
-UPPER = ['Carry', 'Throw', 'NetSwing', 'Grab', 'Push', 'Hammer', 'GunDraw', 'GunAim', 'GunFire', 'Pecked', 'HoneyCarry']
+UPPER = ['Carry', 'Throw', 'NetSwing', 'Grab', 'Push', 'Hammer', 'GunDraw', 'GunAim', 'GunFire', 'Pecked', 'HoneyCarry',
+         'Chop', 'Stir', 'Knead', 'Farm', 'Serve']
 
 # ============================================================ 6c. PRIMERA PERSONA (QA 0.9.3)
 # Clips sólo para el "viewmodel" del dueño en 1ª persona (FarmerBody: un esqueleto copia que sólo enseña antebrazos y
@@ -1634,7 +1697,69 @@ def FP_Carry(t):
     return fp_arms(p, want, curl={'R': 0.5, 'L': 0.5})
 
 
-FP_CLIPS = ['FP_Idle', 'FP_Net', 'FP_Jar', 'FP_Gun', 'FP_Hammer', 'FP_Carry']
+# ---- labores en 1ª persona (1.3): lo que ve quien trabaja en la tabla, la olla, la masa, la huerta o al servir.
+@clip(0.42, True)
+def FP_Chop(t):
+    """Picar: el puño del cuchillo sube y baja delante a la derecha; la izquierda, plana, sujeta lo que se corta."""
+    p = fp_base(t)
+    k = K(t, (0, 0.1), (0.45, 1), (0.62, -0.05), (0.75, 0.05), (1, 0.1))
+    lR = _corner('R', up=0.6 + 0.3 * k, fwd=0.6, inward=0.3)
+    lL = _corner('L', up=0.3, fwd=0.85, inward=0.35)
+    want = {'R': (fp_point(0.64, 0.21 + 0.14 * k, 0.29), lR, fp_hand('R', lR, _n(UP * 0.7 + LEFT * 0.4))),
+            'L': (fp_point(0.38, 0.2, 0.33), lL, fp_hand('L', _n(FWD + RIGHT * 0.3), _n(RIGHT + FWD * 0.2)))}
+    return fp_arms(p, want, curl={'R': 0.95, 'L': 0.1})
+
+
+@clip(1.1, True)
+def FP_Stir(t):
+    """Remover: la derecha da vueltas con la cuchara dentro de la olla; la izquierda sujeta el borde.
+    Mismo encuadre que FP_Idle (antebrazos desde la esquina, mano a 0.27): así ningún granjero dobla el codo al revés."""
+    p = fp_base(t)
+    a = t * 2 * math.pi
+    want = {}
+    for side, x, y, inward in (('R', 0.70 + 0.04 * math.cos(a), 0.27 + 0.025 * math.sin(a), LEFT), ('L', 0.31, 0.24, RIGHT)):
+        l = _corner(side, up=0.5, fwd=0.7)
+        want[side] = (fp_point(x, y, 0.27), l, fp_hand(side, l, _n(UP * 0.6 + inward * 0.5)))
+    return fp_arms(p, want, curl={'R': 0.9, 'L': 0.55})
+
+
+@clip(0.9, True)
+def FP_Knead(t):
+    """Amasar (y ordeñar o moler a mano): las dos manos empujan hacia abajo y adelante, alternadas."""
+    p = fp_base(t)
+    want = {}
+    for side, x, o, inward in (('R', 0.68, 0.0, LEFT), ('L', 0.32, 0.5, RIGHT)):
+        k = 0.5 + 0.5 * S(t + o)
+        l = _corner(side, up=0.5, fwd=0.7)
+        want[side] = (fp_point(x, 0.28 - 0.07 * k, 0.27 + 0.02 * k), l, fp_hand(side, l, _n(UP * 0.3 + inward * 0.8)))
+    return fp_arms(p, want, curl={'R': 0.3, 'L': 0.3})
+
+
+@clip(1.0, True)
+def FP_Farm(t):
+    """Cultivar: las dos manos juntas en el mango suben por la derecha y bajan a clavar la azada delante."""
+    p = fp_base(t)
+    k = K(t, (0, 0), (0.4, 1), (0.55, -0.1), (0.75, 0.0), (1, 0))
+    want = {}
+    for side, x, y, inward in (('R', 0.70 + 0.03 * k, 0.22 + 0.1 * k, LEFT), ('L', 0.33 + 0.03 * k, 0.21 + 0.09 * k, RIGHT)):
+        l = _corner(side, up=0.5, fwd=0.7)
+        want[side] = (fp_point(x, y, 0.27), l, fp_hand(side, l, _n(UP * 0.6 + inward * 0.5)))
+    return fp_arms(p, want, curl={'R': 0.95, 'L': 0.95})
+
+
+@clip(0.8)
+def FP_Serve(t):
+    """Servir: las dos manos, palmas arriba, adelantan el plato y vuelven."""
+    p = fp_base(t)
+    k = K(t, (0, 0), (0.35, 1), (0.7, 1), (1, 0))
+    want = {}
+    for side, x, outward in (('R', 0.69, RIGHT), ('L', 0.31, LEFT)):
+        l = _corner(side, up=0.5, fwd=0.7)
+        want[side] = (fp_point(x - (x - 0.5) * 0.12 * k, 0.24 + 0.05 * k, 0.27 + 0.03 * k), l, fp_hand(side, l, _n(outward + UP * 0.3)))
+    return fp_arms(p, want, curl={'R': 0.2, 'L': 0.2})
+
+
+FP_CLIPS = ['FP_Idle', 'FP_Net', 'FP_Jar', 'FP_Gun', 'FP_Hammer', 'FP_Carry', 'FP_Chop', 'FP_Stir', 'FP_Knead', 'FP_Farm', 'FP_Serve']
 
 # ============================================================ 6b. manos fuera del cuerpo (revisión 0.9.3)
 # Las poses son direcciones pensadas para todos los granjeros; un torso más ancho (el chaleco de Lola) se tragaba las manos
