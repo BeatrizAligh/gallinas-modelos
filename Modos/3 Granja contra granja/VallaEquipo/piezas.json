@@ -1,0 +1,48 @@
+{
+ "nombre": "VallaEquipo",
+ "textura": "VallaEquipo-color.png",
+ "piezas": [
+  {
+   "nombre": "VallaEquipo",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.0,
+    0.4399,
+    1.0131
+   ],
+   "tris": [
+    2144,
+    1204,
+    430
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.4843,
+    0.4923,
+    0.622
+   ],
+   "tris": [
+    844,
+    378,
+    150
+   ]
+  }
+ ]
+}

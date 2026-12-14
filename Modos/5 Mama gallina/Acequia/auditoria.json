@@ -1,0 +1,18 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "AcequiaRecta: [4.0, 3.0, 1.041] m, base z=-0.000",
+  "AcequiaRecta: tris [3188, 1792, 914]",
+  "AcequiaCurva: [4.5, 4.5, 1.041] m, base z=-0.000",
+  "AcequiaCurva: tris [3548, 2234, 1018]",
+  "AcequiaFinal: [3.313, 3.0, 1.041] m, base z=-0.000",
+  "AcequiaFinal: tris [2596, 1308, 522]",
+  "Compuerta: [0.703, 1.8, 1.245] m, base z=0.113",
+  "Compuerta: tris [1496, 672, 268]",
+  "HojaCompuerta: [0.115, 1.57, 0.63] m, base z=-0.000",
+  "HojaCompuerta: tris [380, 170, 68]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: tramos recta/curva/final encajan exacto (perfil de extremo idéntico, medido), mallas cerradas sin agujeros, compuerta y hoja correctas"
+}

@@ -1,0 +1,10 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "BolaComida: [1.6, 1.6, 1.6] m, base z=-0.800",
+  "BolaComida: tris [5500, 2474, 1582]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: bola redonda con comida en relieve, fiel al concept"
+}

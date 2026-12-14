@@ -1,0 +1,27 @@
+{
+ "nombre": "CollarDorado",
+ "textura": "CollarDorado-color.png",
+ "piezas": [
+  {
+   "nombre": "CollarDorado",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.2639,
+    0.3021,
+    0.1005
+   ],
+   "tris": [
+    1184,
+    532,
+    212
+   ]
+  }
+ ]
+}

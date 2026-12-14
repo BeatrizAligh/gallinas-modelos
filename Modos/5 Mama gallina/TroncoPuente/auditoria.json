@@ -1,0 +1,10 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "TroncoPuente: [4.0, 0.9, 0.978] m, base z=-0.000",
+  "TroncoPuente: tris [3600, 2592, 906]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: tronco de 4 m con la parte de arriba plana a 0,5 m (medido), fiel al concept"
+}

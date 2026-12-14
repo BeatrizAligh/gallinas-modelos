@@ -1,0 +1,111 @@
+{
+ "nombre": "Acequia",
+ "textura": "Acequia-color.png",
+ "piezas": [
+  {
+   "nombre": "AcequiaRecta",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    4.0,
+    3.0,
+    1.0413
+   ],
+   "tris": [
+    3188,
+    1792,
+    914
+   ]
+  },
+  {
+   "nombre": "AcequiaCurva",
+   "pivote": [
+    2.5,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    4.5,
+    4.5,
+    1.0413
+   ],
+   "tris": [
+    3548,
+    2234,
+    1018
+   ]
+  },
+  {
+   "nombre": "AcequiaFinal",
+   "pivote": [
+    -2.0,
+    3.6,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    3.3126,
+    3.0,
+    1.0413
+   ],
+   "tris": [
+    2596,
+    1308,
+    522
+   ]
+  },
+  {
+   "nombre": "Compuerta",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.7026,
+    1.8,
+    1.245
+   ],
+   "tris": [
+    1496,
+    672,
+    268
+   ]
+  },
+  {
+   "nombre": "HojaCompuerta",
+   "pivote": [
+    0.0,
+    0.0,
+    0.123
+   ],
+   "padre": "Compuerta",
+   "movil": true,
+   "nota": "Desde el centro de su base se desplaza 0,70 m en +Z para abrir y vuelve en -Z para cerrar.",
+   "tam": [
+    0.115,
+    1.57,
+    0.63
+   ],
+   "tris": [
+    380,
+    170,
+    68
+   ]
+  }
+ ]
+}

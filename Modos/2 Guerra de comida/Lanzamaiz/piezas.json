@@ -1,0 +1,69 @@
+{
+ "nombre": "Lanzamaiz",
+ "textura": "Lanzamaiz-color.png",
+ "piezas": [
+  {
+   "nombre": "Lanzamaiz",
+   "pivote": [
+    0.0,
+    0.146,
+    0.168
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.316,
+    0.8,
+    0.7378
+   ],
+   "tris": [
+    3996,
+    3074,
+    2492
+   ]
+  },
+  {
+   "nombre": "ManivelaLanzamaiz",
+   "pivote": [
+    0.12,
+    0.112,
+    0.379
+   ],
+   "padre": "Lanzamaiz",
+   "movil": true,
+   "nota": "Gira 360° alrededor de X al disparar.",
+   "tam": [
+    0.1574,
+    0.212,
+    0.2025
+   ],
+   "tris": [
+    524,
+    288,
+    204
+   ]
+  },
+  {
+   "nombre": "MazorcaLanzamaiz",
+   "pivote": [
+    0.0,
+    0.104,
+    0.505
+   ],
+   "padre": "Lanzamaiz",
+   "movil": true,
+   "nota": "Gira 360° sobre su eje longitudinal (0, 0.7332, 0.68) desde la base.",
+   "tam": [
+    0.2245,
+    0.31,
+    0.3026
+   ],
+   "tris": [
+    1496,
+    822,
+    582
+   ]
+  }
+ ]
+}

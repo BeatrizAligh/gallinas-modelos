@@ -1,0 +1,90 @@
+{
+ "nombre": "HuevoRoto",
+ "textura": "HuevoRoto-color.png",
+ "piezas": [
+  {
+   "nombre": "Cascara1",
+   "pivote": [
+    -0.6192,
+    1.0348,
+    0.1949
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Salta 0,35 m en +Z, gira 180 grados sobre X por su centro y vuelve al suelo.",
+   "tam": [
+    0.4584,
+    0.5,
+    0.3897
+   ],
+   "tris": [
+    424,
+    190,
+    76
+   ]
+  },
+  {
+   "nombre": "Cascara2",
+   "pivote": [
+    0.5315,
+    1.0789,
+    0.1421
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Salta 0,35 m en +Z, gira 180 grados sobre X por su centro y vuelve al suelo.",
+   "tam": [
+    0.46,
+    0.422,
+    0.2842
+   ],
+   "tris": [
+    424,
+    190,
+    94
+   ]
+  },
+  {
+   "nombre": "Cascara3",
+   "pivote": [
+    -0.025,
+    0.8061,
+    0.1076
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Salta 0,35 m en +Z, gira 180 grados sobre X por su centro y vuelve al suelo.",
+   "tam": [
+    0.39,
+    0.3543,
+    0.2152
+   ],
+   "tris": [
+    424,
+    190,
+    76
+   ]
+  },
+  {
+   "nombre": "ManchaHuevo",
+   "pivote": [
+    0.0,
+    0.0,
+    0.04
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.6,
+    1.3575,
+    0.08
+   ],
+   "tris": [
+    1184,
+    532,
+    298
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "VallaEquipo: [2.0, 0.44, 1.013] m, base z=-0.000",
+  "VallaEquipo: tris [2144, 1204, 430]",
+  "Equipo: [1.484, 0.492, 0.622] m, base z=0.478",
+  "Equipo: tris [844, 378, 150]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: tramo de 2 m con poste, tablones y tela fiel al concept"
+}

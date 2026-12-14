@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Lanzamaiz: [0.316, 0.8, 0.738] m, base z=-0.168",
+  "Lanzamaiz: tris [3996, 3074, 2492]",
+  "ManivelaLanzamaiz: [0.157, 0.212, 0.203] m, base z=-0.177",
+  "ManivelaLanzamaiz: tris [524, 288, 204]",
+  "MazorcaLanzamaiz: [0.224, 0.31, 0.303] m, base z=-0.040",
+  "MazorcaLanzamaiz: tris [1496, 822, 582]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: lanzamaíz fiel de cerca (tolva, boca, manivela y mazorca), mallas cerradas"
+}

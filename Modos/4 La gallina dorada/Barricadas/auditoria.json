@@ -1,0 +1,17 @@
+{
+ "mal": [],
+ "ojo": [
+  "Barricada LOD2: 36 aristas abiertas",
+  "Barricada LOD2: 2 caritas del revés (0.013 %)"
+ ],
+ "datos": [
+  "textura 1024x1024",
+  "CajaGranja: [1.0, 1.0, 1.0] m, base z=-0.000",
+  "CajaGranja: tris [1468, 660, 422]",
+  "Barricada: [3.0, 1.0, 2.082] m, base z=-0.000",
+  "Barricada: tris [3834, 2760, 1092]",
+  "CajaLona: [1.4, 1.4, 1.4] m, base z=-0.000",
+  "CajaLona: tris [2866, 2062, 824]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: caja, barricada y caja con lona fieles al concept"
+}

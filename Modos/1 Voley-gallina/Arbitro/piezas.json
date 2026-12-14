@@ -1,0 +1,69 @@
+{
+ "nombre": "Arbitro",
+ "textura": "Arbitro-color.png",
+ "piezas": [
+  {
+   "nombre": "GorraArbitro",
+   "pivote": [
+    -0.165,
+    0.0,
+    0.0171
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se coloca en la cabeza por la base y acompaña su giro en Z hasta 360°.",
+   "tam": [
+    0.2849,
+    0.376,
+    0.1921
+   ],
+   "tris": [
+    1512,
+    680,
+    304
+   ]
+  },
+  {
+   "nombre": "Silbato",
+   "pivote": [
+    0.057,
+    -0.174,
+    0.0269
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Gira sobre X hasta 30° desde el centro de la cámara para acercar la boquilla al pico.",
+   "tam": [
+    0.1181,
+    0.1681,
+    0.062
+   ],
+   "tris": [
+    1340,
+    602,
+    240
+   ]
+  },
+  {
+   "nombre": "BanderaMano",
+   "pivote": [
+    0.144,
+    0.035,
+    0.069
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Oscila sobre el eje Y entre -55° y 55° alrededor del agarre.",
+   "tam": [
+    0.3059,
+    0.0777,
+    0.35
+   ],
+   "tris": [
+    580,
+    290,
+    166
+   ]
+  }
+ ]
+}

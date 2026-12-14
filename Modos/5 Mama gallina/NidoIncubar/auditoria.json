@@ -1,0 +1,18 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "NidoIncubar: [1.6, 1.6, 0.35] m, base z=-0.000",
+  "NidoIncubar: tris [3464, 2180, 872]",
+  "HuevoEntero: [0.246, 0.246, 0.3] m, base z=0.000",
+  "HuevoEntero: tris [416, 186, 74]",
+  "HuevoGrieta: [0.246, 0.246, 0.3] m, base z=0.000",
+  "HuevoGrieta: tris [760, 342, 136]",
+  "CascaraAbajo: [0.246, 0.246, 0.214] m, base z=0.000",
+  "CascaraAbajo: tris [592, 266, 168]",
+  "CascaraArriba: [0.232, 0.232, 0.134] m, base z=-0.024",
+  "CascaraArriba: tris [560, 252, 112]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: nido, huevos, huevo con grieta y cáscaras correctos"
+}

@@ -1,0 +1,111 @@
+{
+ "nombre": "MurosPacas",
+ "textura": "MurosPacas-color.png",
+ "piezas": [
+  {
+   "nombre": "Paca",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.4,
+    0.7,
+    0.9
+   ],
+   "tris": [
+    1264,
+    794,
+    362
+   ]
+  },
+  {
+   "nombre": "MuroBajo",
+   "pivote": [
+    2.85,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.8,
+    0.7,
+    0.9
+   ],
+   "tris": [
+    1618,
+    1164,
+    464
+   ]
+  },
+  {
+   "nombre": "MuroAlto",
+   "pivote": [
+    6.45,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.8,
+    0.7,
+    1.8
+   ],
+   "tris": [
+    2532,
+    1594,
+    728
+   ]
+  },
+  {
+   "nombre": "MuroEsquina",
+   "pivote": [
+    9.7,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.1,
+    2.1,
+    1.8
+   ],
+   "tris": [
+    2744,
+    1974,
+    788
+   ]
+  },
+  {
+   "nombre": "MuroVentana",
+   "pivote": [
+    12.95,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.8,
+    0.7,
+    1.8
+   ],
+   "tris": [
+    2504,
+    1800,
+    720
+   ]
+  }
+ ]
+}

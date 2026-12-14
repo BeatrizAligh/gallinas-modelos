@@ -1,0 +1,27 @@
+{
+ "nombre": "RampaPaja",
+ "textura": "RampaPaja-color.png",
+ "piezas": [
+  {
+   "nombre": "RampaPaja",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.5,
+    1.6,
+    0.7882
+   ],
+   "tris": [
+    3600,
+    2268,
+    1036
+   ]
+  }
+ ]
+}

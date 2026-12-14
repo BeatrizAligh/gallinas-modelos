@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "MontonTierra: [1.5, 1.5, 0.4] m, base z=-0.000",
+  "MontonTierra: tris [2478, 1114, 446]",
+  "Gusano: [0.27, 0.226, 0.35] m, base z=0.000",
+  "Gusano: tris [1184, 532, 298]",
+  "GranosMonton: [1.201, 0.855, 0.275] m, base z=0.205",
+  "GranosMonton: tris [780, 350, 140]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: montículo con hoyitos, gusano simpático con base cerrada y granos correctos"
+}

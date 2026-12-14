@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Cascara1: [0.458, 0.5, 0.39] m, base z=-0.195",
+  "Cascara1: tris [424, 190, 76]",
+  "Cascara2: [0.46, 0.422, 0.284] m, base z=-0.142",
+  "Cascara2: tris [424, 190, 94]",
+  "Cascara3: [0.39, 0.354, 0.215] m, base z=-0.108",
+  "Cascara3: tris [424, 190, 76]",
+  "ManchaHuevo: [1.6, 1.357, 0.08] m, base z=-0.040",
+  "ManchaHuevo: tris [1184, 532, 298]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: tres cáscaras y mancha plana fieles al concept"
+}

@@ -35,6 +35,10 @@ Clips (30 fps):
   clasico (1.3.1)  Fuente SIN agua (se quitan sus dos discos; el agua la pone el juego) con fondo en la copa: LODs.
                    Banderin del nido: Idle (tela al viento, pluma que cuelga, 4 s). Juncos: Idle_Viento (3,8 s) + Sacudida.
   puenteabeja (1.3.1)  Abeja: rig (cuerpo, abdomen, alas, antenas, patas), clips Vuelo, Avance, Posada y Enfado. Puente: LODs.
+  trampagavilan (1.3.2)  Trampa armada: Idle (la pluma al viento, 4 s). Trampa saltada: Salta (1,2 s, una vez): la estaca y los
+                   palitos, que en el modelo están en el aire, vuelan, caen y quedan en el suelo.
+  setos (1.3.2)    Setos de "Los Setos del Molino" (carpeta Pastos): largo, corto y esquina. Idle_Viento (4,4 s) + Sacudida;
+                   la bandeja de tierra y los tronquitos no se mueven.
 """
 import bpy, bmesh, sys, os, math, glob
 import numpy as np
@@ -44,7 +48,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SOLO = next((set(a.split("=", 1)[1].split(",")) for a in argv if a.startswith("solo=")), None)
 VISTAS = next((a.split("=", 1)[1] for a in argv if a.startswith("vistas=")), None)
-GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion", "granja", "granero", "madera", "municion", "clasico", "puenteabeja"]
+GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion", "granja", "granero", "madera", "municion", "clasico", "puenteabeja", "trampagavilan", "setos"]
 FPS = 30
 TOPE_P999, TOPE_MAX = 0.06, 0.15   # estiramiento de aristas permitido (6 % casi todas, 15 % la peor)
 RESUMEN = []
@@ -74,6 +78,8 @@ def nueva_escena():
 
 def importar(fbx, png, nombre):
     antes = set(bpy.data.objects)
+    import addon_utils
+    addon_utils.disable("cycles")  # si el FBX trae una luz, el importador de Blender 5.1 falla con Cycles activo
     bpy.ops.import_scene.fbx(filepath=fbx)
     nuevos = [o for o in bpy.data.objects if o not in antes]
     mallas = [o for o in nuevos if o.type == "MESH"]
@@ -1503,6 +1509,182 @@ def g_puenteabeja():
         abeja([3200, 1500, 800])
     if quiere("Puente"):
         estatico("Puente", P("Puente_Abeja", "Puente.fbx"), P("Puente_Abeja", "Puente-color.png"), P("Puente_Abeja", "Animados", "Puente_LOD.fbx"), [9000, 4400, 2600])
+
+
+# ------------------------------------------------------------------ trampa del gavilán (armada y saltada)
+
+def _trampa(n, centro, giro=0.0):
+    """Importa la trampa n con el centro del aro en el origen (y girada, para que la estaca de las dos caiga en el mismo sitio)."""
+    nueva_escena()
+    bpy.context.scene.render.fps = FPS; bpy.context.scene.render.fps_base = 1.0
+    src = importar(P("Trampa_Gavilan", f"Trampa_{n}.fbx"), P("Trampa_Gavilan", f"Trampa_{n}-color.png"), f"Trampa{n}")
+    bpy.context.scene.render.fps = FPS; bpy.context.scene.render.fps_base = 1.0   # el importador de FBX pone 24
+    co = coords(src); lab = islas(src)
+    aro = co[lab == np.bincount(lab).argmax()]
+    c = (aro.min(0) + aro.max(0)) / 2
+    src.data.transform(Matrix.Rotation(giro, 4, "Z") @ Matrix.Translation((-c[0], -c[1], 0)))
+    return src
+
+
+def _mundo(arm, hueso, R, t):
+    """Giro y traslación en ejes del mundo (alrededor de la cabeza del hueso) -> los del hueso."""
+    B = arm.data.bones[hueso].matrix_local.to_3x3()
+    e = (B.transposed() @ R @ B).to_euler("XYZ"); l = B.transposed() @ Vector(t)
+    return (tuple(math.degrees(x) for x in e), tuple(l))
+
+
+def trampa_armada(objetivos):
+    src = _trampa(1, None)
+    co = coords(src); z = co[:, 2]
+    lab = islas(src); est = lab == lab[int(z.argmax())]           # estaca + pluma son una sola malla
+    q = co[est]
+    # dónde acaba la madera: la estaca es ancha y el cañón de la pluma muy fino
+    anchos = [(a, np.ptp(q[(q[:, 2] >= a) & (q[:, 2] < a + 0.015)][:, 0]) if ((q[:, 2] >= a) & (q[:, 2] < a + 0.015)).any() else 9) for a in np.arange(0.2, 0.42, 0.005)]
+    z0 = float(min(anchos, key=lambda t: t[1])[0]); top = float(z.max()); eje = q[(q[:, 2] > z0 - 0.01) & (q[:, 2] < z0 + 0.02)].mean(0)
+    arm = esqueleto("TrampaArmada", [("Raiz", None, (0, 0, 0), (0, 0, 0.1)),
+                                     ("Pluma_1", "Raiz", (eje[0], eje[1], z0), (eje[0], eje[1], z0 + 0.06)),
+                                     ("Pluma_2", "Pluma_1", (eje[0], eje[1], z0 + 0.5 * (top - z0)), (eje[0], eje[1], z0 + 0.5 * (top - z0) + 0.06))])
+    lods = []
+    for i, obj in enumerate(objetivos):
+        o = lod(src, f"TrampaArmada_LOD{i}", obj); c = coords(o); l = islas(o)
+        e = np.hypot(c[:, 0] - eje[0], c[:, 1] - eje[1]) < 0.14
+        a = smooth(z0 - 0.005, z0 + 0.10, c[:, 2]) * e
+        b = a * smooth(z0 + 0.12, top - 0.02, c[:, 2])
+        pesar(o, arm, {"Raiz": 1 - a, "Pluma_1": a - b, "Pluma_2": b}); lods.append(o)
+    src.hide_set(True); src.hide_render = True
+
+    def idle(t, T):
+        return {"Pluma_1": (2 + ondas(4.0, 0.0, T / 2, t), ondas(3.0, 0.6, T, t), ondas(5.0, 0.4, T / 2, t)),
+                "Pluma_2": (ondas(5.0, -0.9, T / 2, t), ondas(5.0, -0.4, T, t), ondas(6.0, -0.6, T / 2, t))}
+    act = clip(arm, "Idle", 4.0, idle)
+    revisar("TrampaArmada", lods[0], arm, [act], topes=(0.12, 0.2))
+    RESUMEN.append(f"TrampaArmada: pluma desde z={z0:.3f}, estaca en {eje.round(3)}, tris {tris(src)} -> {[tris(o) for o in lods]}, Idle 4 s")
+    exportar([arm] + lods, P("Trampa_Gavilan", "Animados", "TrampaArmada_anim.fbx"))
+    vista("TrampaArmada", lods)
+    for f in (1, 16, 31, 46):
+        vista("TrampaArmada", lods[:1], arm, act, frame=f, extra=f"_f{f:02d}")
+    return math.atan2(eje[1], eje[0])
+
+
+def trampa_saltada(objetivos, rumbo):
+    """El modelo viene congelado en el aire (estaca y tres palitos volando). Clip "Salta": la estaca sale de su tocón de un
+    tirón, los palitos vuelan por donde los puso el modelo, caen, y al final todo queda apoyado en el suelo."""
+    def piezas(o):
+        c = coords(o); l = islas(o); G = {}
+        for k in set(l.tolist()):
+            m = l == k; lo, hi = c[m].min(0), c[m].max(0); G[k] = (m, lo, hi)
+        return c, G
+    src = _trampa(2, None)
+    c, G = piezas(src)
+    tocon = next(v for v in G.values() if np.ptp(c[v[0]][:, 0]) < 0.1 and v[1][1] > 0.2 and v[2][2] < 0.2)
+    s = c[tocon[0]].mean(0)
+    giro = rumbo - math.atan2(s[1], s[0])
+    src = _trampa(2, None, giro)
+    c, G = piezas(src)
+    def en(v): return Vector(v)
+    tocon = min(G.values(), key=lambda v: np.linalg.norm(((v[1] + v[2]) / 2)[:2] - np.array([math.cos(rumbo), math.sin(rumbo)]) * 0.35) + (9 if v[2][2] > 0.2 or np.ptp(c[v[0]][:, 0]) > 0.2 else 0))
+    S = c[tocon[0]].mean(0); S[2] = tocon[2][2] - 0.012                                    # encima del tocón
+    sueltos = [v for v in G.values() if v[1][2] > 0.025 and np.hypot(*((v[1] + v[2]) / 2)[:2]) > 0.42]
+    assert len(sueltos) == 3, f"palitos: {len(sueltos)}"
+    R_aro = 0.36
+    maderas = [v for v in G.values() if v[1][2] > 0.2 and v[2][2] < 0.6 and np.ptp(c[v[0]][:, 2]) > 0.25]
+    assert len(maderas) == 1, f"estaca: {len(maderas)}"
+    E = c[maderas[0][0]]
+    L = E[E[:, 2] < E[:, 2].min() + 0.03].mean(0); H = E[E[:, 2] > E[:, 2].max() - 0.03].mean(0); ejeE = Vector(H - L).normalized()
+    zp = max(v[2][2] for v in G.values())
+    pluma = next(v for v in G.values() if v[2][2] == zp); pb = c[pluma[0]]; pb = pb[pb[:, 2] < pb[:, 2].min() + 0.03].mean(0)
+    soga = next(v for v in G.values() if v[1][2] < 0.01 and v[2][2] > 0.4); sg = c[soga[0]]; nudo = sg[(sg[:, 2] > 0.12) & (sg[:, 2] < 0.2)].mean(0)
+    cent = [c[v[0]].mean(0) for v in sueltos]
+    up = np.array([0, 0, 0.05])
+    arm = esqueleto("TrampaSaltada", [("Raiz", None, (0, 0, 0), (0, 0, 0.1)), ("Estaca", "Raiz", L, L + up), ("Pluma", "Estaca", pb, pb + up), ("Soga", "Raiz", nudo, nudo + up)]
+                    + [(f"Palo_{i + 1}", "Raiz", q, q + up) for i, q in enumerate(cent)])
+    lods = []
+    for i, obj in enumerate(objetivos):
+        o = lod(src, f"TrampaSaltada_LOD{i}", obj); k, g = piezas(o); W = {n: np.zeros(len(k)) for n in ("Raiz", "Estaca", "Pluma", "Soga", "Palo_1", "Palo_2", "Palo_3")}
+        for m, lo, hi in g.values():
+            q = (lo + hi) / 2; d = [np.linalg.norm(q - x) for x in cent]
+            if min(d) < 0.09 and lo[2] > 0.02: W[f"Palo_{int(np.argmin(d)) + 1}"][m] = 1
+            elif hi[2] > 0.4 and lo[2] < 0.05:                                             # la soga: abajo va suelta, arriba atada
+                a = smooth(0.17, 0.40, k[m][:, 2]); W["Estaca"][m] = a; W["Soga"][m] = 1 - a
+            elif hi[2] > zp - 0.05: W["Pluma"][m] = smooth(pb[2], pb[2] + 0.06, k[m][:, 2]); W["Estaca"][m] = 1 - W["Pluma"][m]
+            elif lo[2] > 0.2: W["Estaca"][m] = 1
+            else: W["Raiz"][m] = 1
+        pesar(o, arm, W); lods.append(o)
+    src.hide_set(True); src.hide_render = True
+
+    I3 = Matrix.Identity(3)
+    recta = ejeE.rotation_difference(Vector((0, 0, 1))).to_matrix()                        # estaca de pie, como en la armada
+    reposo = []                                                                             # cada palito, tumbado y tocando el suelo
+    for i, v in enumerate(sueltos):
+        q = c[v[0]] - cent[i]; a = Vector(np.linalg.svd(q, full_matrices=False)[2][0]); h = Vector((a.x, a.y, 0)).normalized()
+        R = a.rotation_difference(h).to_matrix(); bajo = min((R @ Vector(x)).z for x in q)
+        fuera = Vector((cent[i][0], cent[i][1], 0)).normalized()
+        reposo.append((R, Vector((fuera.x * 0.05, fuera.y * 0.05, -bajo - cent[i][2] + 0.002)), fuera))
+
+    def mezcla(A, B, k):
+        return A.to_quaternion().slerp(B.to_quaternion(), k).to_matrix()
+
+    def salta(t, T):
+        r = {}
+        pie = Vector(S - L)                                                                 # de donde la puso el modelo al tocón
+        if t < 0.1:
+            k = float(smooth(0, 0.1, t)); R, d = mezcla(recta, I3, k), pie * (1 - k)
+        else:
+            k = float(np.clip((t - 0.13) / 0.2, 0, 1)) ** 2                                 # cae (acelerando)
+            R, d = I3, pie * k
+            if t > 0.33:
+                w = 9 * math.exp(-6 * (t - 0.33)) * math.cos(22 * (t - 0.33)) - 9 * math.exp(-40 * (t - 0.33))
+                lado = Vector((0, 0, 1)).cross(Vector((S[0], S[1], 0)).normalized())
+                R = Matrix.Rotation(math.radians(w), 3, lado)
+        r["Estaca"] = _mundo(arm, "Estaca", R, d)
+        lat = 22 * math.exp(-4 * t) * math.sin(17 * t)                                      # la pluma azota
+        r["Pluma"] = (lat, lat * 0.5, 0)
+        tiron = math.sin(min(t / 0.3, 1) * math.pi) * 0.07                                  # el lazo pega un tirón y vuelve al suelo
+        k = float(smooth(0.1, 0.35, t))
+        r["Soga"] = _mundo(arm, "Soga", Matrix.Rotation(math.radians(10 * math.exp(-5 * t) * math.sin(20 * t)), 3, "Z"), (pie.x * 0.45 * k, pie.y * 0.45 * k, tiron))
+        for i, (Rf, df, fuera) in enumerate(reposo):
+            t0, t1 = 0.0, 0.46 + 0.05 * i                                                   # sale del aro, pasa por donde está el modelo y cae
+            ini = fuera * R_aro - Vector((cent[i][0], cent[i][1], 0)); z0 = 0.06 - cent[i][2]
+            if t < t1:
+                u = t / t1; h = ini.lerp(Vector((df.x, df.y, 0)), u)
+                zz = z0 + (df.z - z0) * u + 4 * (0.30 + 0.04 * i) * u * (1 - u)
+                ax = Vector((-fuera.y, fuera.x, 0.4 * (i - 1))).normalized()
+                R = Matrix.Rotation(math.radians(360 * (1 - u)), 3, ax) @ Rf
+            else:
+                v = t - t1; h = Vector((df.x, df.y, 0)) + fuera * 0.03 * min(v / 0.15, 1)
+                zz = df.z + (4 * 0.035 * (v / 0.15) * (1 - v / 0.15) if v < 0.15 else 0)    # un botecito
+                R = Rf
+            r[f"Palo_{i + 1}"] = _mundo(arm, f"Palo_{i + 1}", R, (h.x, h.y, zz))
+        return r
+    act = clip(arm, "Salta", 1.2, salta, bucle=False)
+    revisar("TrampaSaltada", lods[0], arm, [act], topes=(0.6, 1.2))                         # la soga cede en el tirón (es una cuerda)
+    RESUMEN.append(f"TrampaSaltada: giro {math.degrees(giro):.1f}, tocón {S.round(3)}, pie de la estaca {L.round(3)}, tris {tris(src)} -> {[tris(o) for o in lods]}, Salta 1,2 s")
+    exportar([arm] + lods, P("Trampa_Gavilan", "Animados", "TrampaSaltada_anim.fbx"))
+    vista("TrampaSaltada", lods, arm, act, frame=37)
+    for f in (1, 3, 5, 8, 11, 15, 20, 37):
+        vista("TrampaSaltada", lods[:1], arm, act, frame=f, extra=f"_f{f:02d}")
+
+
+def g_trampagavilan():
+    rumbo = trampa_armada([5000, 2200, 800])
+    trampa_saltada([5200, 2400, 900], rumbo)
+
+
+# ------------------------------------------------------------------ 1.3.2: setos del laberinto (carpeta Pastos)
+
+def viento_seto(t, T):
+    """Seto recortado, macizo: sólo respira por arriba."""
+    return {"Tallo_1": (ondas(0.5, 0.0, T, t), 0, ondas(0.35, 1.1, T, t)),
+            "Tallo_2": (ondas(1.0, -0.7, T, t), 0, ondas(0.6, 0.4, T, t))}
+
+
+def g_setos():
+    for n, clave, png in ((1, "SetoLargo", "Pasto 1.png"), (2, "SetoCorto", "Pasto2.png"), (3, "SetoEsquina", "Pasto 3.png")):
+        if SOLO and clave not in SOLO: continue
+        planta(clave, P("Pastos", f"Pasto {n}.fbx"), P("Pastos", png), P("Pastos", "Animados", f"{clave}_anim.fbx"), [0.16, 0.5],
+               [(0.16, 0.95), (0.4, 1.25)],
+               [("Idle_Viento", 4.4, viento_seto, True), ("Sacudida", 0.9, sacudida(1.6, 2.6), False)], [5000, 2400, 1200])
+# fin setos
 
 
 for g in GRUPOS:

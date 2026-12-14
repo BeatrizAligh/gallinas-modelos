@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "PosteRedAlta: [0.4, 0.944, 2.6] m, base z=-0.000",
+  "PosteRedAlta: tris [1832, 824, 526]",
+  "ZocaloRedAlta: [8.0, 0.338, 0.9] m, base z=-0.000",
+  "ZocaloRedAlta: tris [2396, 1078, 430]",
+  "MallaRedAlta: [7.53, 0.146, 1.2] m, base z=-1.127",
+  "MallaRedAlta: tris [6460, 2906, 1162]",
+  "Equipo: [0.5, 0.076, 0.184] m, base z=-0.085",
+  "Equipo: tris [248, 110, 60]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: malla (±3,765) llega de poste a poste (poste interior en ±3,7), zócalo y banderín correctos"
+}

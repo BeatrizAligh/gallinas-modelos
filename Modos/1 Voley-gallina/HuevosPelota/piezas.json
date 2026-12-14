@@ -1,0 +1,111 @@
+{
+ "nombre": "HuevosPelota",
+ "textura": "HuevosPelota-color.png",
+ "piezas": [
+  {
+   "nombre": "HuevoNormal",
+   "pivote": [
+    -1.5,
+    0.0,
+    0.5
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.78,
+    0.78,
+    1.0
+   ],
+   "tris": [
+    1344,
+    604,
+    240
+   ]
+  },
+  {
+   "nombre": "HuevoDorado",
+   "pivote": [
+    -0.5,
+    0.0,
+    0.5
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.78,
+    0.78,
+    1.0
+   ],
+   "tris": [
+    2424,
+    1090,
+    696
+   ]
+  },
+  {
+   "nombre": "HuevoPodrido",
+   "pivote": [
+    0.5,
+    0.0,
+    0.5
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.78,
+    0.78,
+    1.0
+   ],
+   "tris": [
+    1728,
+    776,
+    310
+   ]
+  },
+  {
+   "nombre": "HuevoMaiz",
+   "pivote": [
+    1.5,
+    0.0,
+    0.5
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.78,
+    0.78,
+    1.0
+   ],
+   "tris": [
+    3000,
+    1686,
+    862
+   ]
+  },
+  {
+   "nombre": "Mosca",
+   "pivote": [
+    0.593,
+    -0.277,
+    0.863
+   ],
+   "padre": "HuevoPodrido",
+   "movil": true,
+   "nota": "Gira sobre el centro del tórax en Z ±25° y revolotea en vertical ±0,015 m.",
+   "tam": [
+    0.12,
+    0.0983,
+    0.1017
+   ],
+   "tris": [
+    454,
+    284,
+    128
+   ]
+  }
+ ]
+}

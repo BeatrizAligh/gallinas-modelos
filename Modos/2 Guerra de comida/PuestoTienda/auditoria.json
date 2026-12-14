@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Puesto: [1.4, 0.9, 2.5] m, base z=-0.000",
+  "Puesto: tris [4900, 3528, 1410]",
+  "Equipo: [1.4, 0.9, 0.584] m, base z=1.742",
+  "Equipo: tris [1872, 842, 470]",
+  "CartelMoneda: [0.46, 0.154, 0.697] m, base z=-0.675",
+  "CartelMoneda: tris [1520, 1094, 436]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: puesto con toldo (base + Equipo), moneda y cadenas fieles, sin defectos"
+}

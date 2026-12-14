@@ -1,0 +1,21 @@
+{
+ "mal": [],
+ "ojo": [
+  "Equipo: 9 % de la textura en negro puro",
+  "GallinaPancarta: 6 % de la textura en negro puro",
+  "GallinaPancarta LOD2: 6 aristas abiertas",
+  "GallinaPancarta LOD2: 2 caritas del revés (0.479 %)"
+ ],
+ "datos": [
+  "textura 1024x1024",
+  "Arco: [4.63, 1.344, 5.262] m, base z=-0.000",
+  "Arco: tris [4444, 2798, 1278]",
+  "Equipo: [2.094, 0.102, 1.85] m, base z=-1.791",
+  "Equipo: tris [820, 368, 146]",
+  "GallinaPancarta: [1.093, 0.186, 1.394] m, base z=-1.579",
+  "GallinaPancarta: tris [848, 380, 240]",
+  "Farolito: [0.702, 0.702, 1.267] m, base z=-1.190",
+  "Farolito: tris [1348, 606, 338]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: arco, pancarta, gallina y farolito correctos; el negro de la textura son sólo ojos y bordes de ojales, no se ve nada negro"
+}

@@ -1,0 +1,69 @@
+{
+ "nombre": "NidoDorado",
+ "textura": "NidoDorado-color.png",
+ "piezas": [
+  {
+   "nombre": "NidoDorado",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.2618,
+    1.3,
+    0.438
+   ],
+   "tris": [
+    3960,
+    2850,
+    1138
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": "NidoDorado",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.3,
+    1.2961,
+    0.402
+   ],
+   "tris": [
+    1176,
+    528,
+    294
+   ]
+  },
+  {
+   "nombre": "HuevoDorado",
+   "pivote": [
+    0.0,
+    0.279,
+    0.193
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge elevándolo por el eje +Z al menos 0,27 m para librar el aro.",
+   "tam": [
+    0.1596,
+    0.1596,
+    0.2
+   ],
+   "tris": [
+    420,
+    188,
+    74
+   ]
+  }
+ ]
+}

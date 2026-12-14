@@ -1,0 +1,69 @@
+{
+ "nombre": "RedVoley",
+ "textura": "RedVoley-color.png",
+ "piezas": [
+  {
+   "nombre": "PosteRed",
+   "pivote": [
+    -4.1,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "Instanciar también en X=4,1 m girado 180° alrededor de Z.",
+   "tam": [
+    1.1918,
+    0.5571,
+    1.544
+   ],
+   "tris": [
+    2542,
+    1600,
+    730
+   ]
+  },
+  {
+   "nombre": "ZocaloRed",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    8.0,
+    0.3498,
+    0.55
+   ],
+   "tris": [
+    2552,
+    1148,
+    514
+   ]
+  },
+  {
+   "nombre": "MallaRed",
+   "pivote": [
+    0.0,
+    0.0,
+    1.235
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Ondea alrededor de X hasta ±5° con la banda fija y unos 6 cm de recorrido a cada lado en el borde inferior.",
+   "tam": [
+    8.0,
+    0.1512,
+    0.8
+   ],
+   "tris": [
+    5808,
+    2612,
+    1672
+   ]
+  }
+ ]
+}

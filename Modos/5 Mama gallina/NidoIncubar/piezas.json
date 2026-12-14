@@ -1,0 +1,111 @@
+{
+ "nombre": "NidoIncubar",
+ "textura": "NidoIncubar-color.png",
+ "piezas": [
+  {
+   "nombre": "NidoIncubar",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.6,
+    1.6,
+    0.35
+   ],
+   "tris": [
+    3464,
+    2180,
+    872
+   ]
+  },
+  {
+   "nombre": "HuevoEntero",
+   "pivote": [
+    -0.192,
+    0.112,
+    0.0946
+   ],
+   "padre": "NidoIncubar",
+   "movil": true,
+   "nota": "Se mece sobre la base en Y de -8 a 8 grados.",
+   "tam": [
+    0.2463,
+    0.2463,
+    0.3
+   ],
+   "tris": [
+    416,
+    186,
+    74
+   ]
+  },
+  {
+   "nombre": "HuevoGrieta",
+   "pivote": [
+    0.192,
+    0.112,
+    0.0946
+   ],
+   "padre": "NidoIncubar",
+   "movil": true,
+   "nota": "Oscila en Y de -12 a 12 grados antes de abrirse.",
+   "tam": [
+    0.2463,
+    0.2463,
+    0.3
+   ],
+   "tris": [
+    760,
+    342,
+    136
+   ]
+  },
+  {
+   "nombre": "CascaraAbajo",
+   "pivote": [
+    -0.126,
+    -0.174,
+    0.0946
+   ],
+   "padre": "NidoIncubar",
+   "movil": true,
+   "nota": "Se balancea sobre la base en X entre -10 y 10 grados.",
+   "tam": [
+    0.2463,
+    0.2463,
+    0.2136
+   ],
+   "tris": [
+    592,
+    266,
+    168
+   ]
+  },
+  {
+   "nombre": "CascaraArriba",
+   "pivote": [
+    0.126,
+    -0.174,
+    0.1182
+   ],
+   "padre": "NidoIncubar",
+   "movil": true,
+   "nota": "Sube 0,12 m en Z y gira 110 grados en X alrededor del centro del corte.",
+   "tam": [
+    0.2317,
+    0.2318,
+    0.1335
+   ],
+   "tris": [
+    560,
+    252,
+    112
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "SillaArbitro: [1.135, 1.029, 1.965] m, base z=-0.000",
+  "SillaArbitro: tris [6000, 4320, 1726]",
+  "Sombrilla: [1.199, 1.192, 1.414] m, base z=-0.000",
+  "Sombrilla: tris [2512, 1808, 722]",
+  "BanderinRojo: [0.734, 0.15, 0.824] m, base z=-0.056",
+  "BanderinRojo: tris [416, 186, 74]",
+  "BanderinAzul: [0.734, 0.15, 0.824] m, base z=-0.056",
+  "BanderinAzul: tris [416, 186, 74]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: silla, sombrilla y banderines idénticos al concept, sin defectos"
+}

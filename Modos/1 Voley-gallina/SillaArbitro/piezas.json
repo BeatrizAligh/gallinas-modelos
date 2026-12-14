@@ -1,0 +1,90 @@
+{
+ "nombre": "SillaArbitro",
+ "textura": "SillaArbitro-color.png",
+ "piezas": [
+  {
+   "nombre": "SillaArbitro",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.1351,
+    1.0285,
+    1.9653
+   ],
+   "tris": [
+    6000,
+    4320,
+    1726
+   ]
+  },
+  {
+   "nombre": "Sombrilla",
+   "pivote": [
+    0.0,
+    0.352,
+    1.286
+   ],
+   "padre": "SillaArbitro",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.1986,
+    1.1919,
+    1.414
+   ],
+   "tris": [
+    2512,
+    1808,
+    722
+   ]
+  },
+  {
+   "nombre": "BanderinRojo",
+   "pivote": [
+    -0.487,
+    0.125,
+    1.283
+   ],
+   "padre": "SillaArbitro",
+   "movil": true,
+   "nota": "Ondea girando ±12° sobre el eje del asta (Z inclinado -16° en Y).",
+   "tam": [
+    0.7343,
+    0.1503,
+    0.824
+   ],
+   "tris": [
+    416,
+    186,
+    74
+   ]
+  },
+  {
+   "nombre": "BanderinAzul",
+   "pivote": [
+    0.487,
+    0.125,
+    1.283
+   ],
+   "padre": "SillaArbitro",
+   "movil": true,
+   "nota": "Ondea girando ±12° sobre el eje del asta (Z inclinado 16° en Y).",
+   "tam": [
+    0.7343,
+    0.1503,
+    0.824
+   ],
+   "tris": [
+    416,
+    186,
+    74
+   ]
+  }
+ ]
+}

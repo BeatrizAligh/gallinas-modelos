@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Bordillo: [2.0, 0.184, 0.16] m, base z=-0.000",
+  "Bordillo: tris [1498, 674, 376]",
+  "BordilloEsquina: [0.6, 0.6, 0.224] m, base z=-0.000",
+  "BordilloEsquina: tris [1324, 594, 332]",
+  "PosteBanderin: [0.346, 0.366, 1.1] m, base z=-0.000",
+  "PosteBanderin: tris [708, 318, 126]",
+  "Equipo: [0.569, 0.111, 0.5] m, base z=-0.247",
+  "Equipo: tris [392, 176, 70]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: bordillos, esquina, poste y banderín encajan y son fieles"
+}

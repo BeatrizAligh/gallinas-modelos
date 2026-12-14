@@ -1,0 +1,90 @@
+{
+ "nombre": "BordesCampo",
+ "textura": "BordesCampo-color.png",
+ "piezas": [
+  {
+   "nombre": "Bordillo",
+   "pivote": [
+    -1.49,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.0,
+    0.184,
+    0.16
+   ],
+   "tris": [
+    1498,
+    674,
+    376
+   ]
+  },
+  {
+   "nombre": "BordilloEsquina",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.6,
+    0.6,
+    0.224
+   ],
+   "tris": [
+    1324,
+    594,
+    332
+   ]
+  },
+  {
+   "nombre": "PosteBanderin",
+   "pivote": [
+    -0.91,
+    0.41,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.3458,
+    0.3659,
+    1.1
+   ],
+   "tris": [
+    708,
+    318,
+    126
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    -0.83,
+    0.41,
+    0.73
+   ],
+   "padre": "PosteBanderin",
+   "movil": true,
+   "nota": "Ondea alrededor del eje Z del anclaje al palo entre −15° y +15°.",
+   "tam": [
+    0.569,
+    0.111,
+    0.5
+   ],
+   "tris": [
+    392,
+    176,
+    70
+   ]
+  }
+ ]
+}

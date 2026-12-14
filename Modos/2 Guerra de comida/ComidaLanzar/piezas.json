@@ -1,0 +1,90 @@
+{
+ "nombre": "ComidaLanzar",
+ "textura": "ComidaLanzar-color.png",
+ "piezas": [
+  {
+   "nombre": "Tomate",
+   "pivote": [
+    -0.6,
+    0.085,
+    0.12
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "En vuelo gira libremente 360 grados sobre los ejes locales X, Y y Z alrededor del centro.",
+   "tam": [
+    0.2362,
+    0.2376,
+    0.24
+   ],
+   "tris": [
+    590,
+    264,
+    118
+   ]
+  },
+  {
+   "nombre": "Huevo",
+   "pivote": [
+    -0.245,
+    0.085,
+    0.1
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "En vuelo gira libremente 360 grados sobre los ejes locales X, Y y Z alrededor del centro.",
+   "tam": [
+    0.1609,
+    0.1609,
+    0.2
+   ],
+   "tris": [
+    372,
+    166,
+    66
+   ]
+  },
+  {
+   "nombre": "Grano",
+   "pivote": [
+    -0.406,
+    -0.05,
+    0.06
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "En vuelo gira libremente 360 grados sobre los ejes locales X, Y y Z alrededor del centro.",
+   "tam": [
+    0.114,
+    0.1154,
+    0.12
+   ],
+   "tris": [
+    204,
+    90,
+    60
+   ]
+  },
+  {
+   "nombre": "Sandia",
+   "pivote": [
+    0.31,
+    0.0,
+    0.3
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "En vuelo gira libremente 360 grados sobre los ejes locales X, Y y Z alrededor del centro.",
+   "tam": [
+    0.5278,
+    0.5278,
+    0.6
+   ],
+   "tris": [
+    1008,
+    452,
+    180
+   ]
+  }
+ ]
+}

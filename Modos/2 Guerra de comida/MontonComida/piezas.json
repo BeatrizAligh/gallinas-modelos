@@ -1,0 +1,48 @@
+{
+ "nombre": "MontonComida",
+ "textura": "MontonComida-color.png",
+ "piezas": [
+  {
+   "nombre": "LechoPaja",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.0,
+    1.0,
+    0.341
+   ],
+   "tris": [
+    2200,
+    1584,
+    632
+   ]
+  },
+  {
+   "nombre": "ComidaMonton",
+   "pivote": [
+    0.0,
+    0.0,
+    0.12
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Desciende por el eje Z de 0 a -0,04 m al retirar comida.",
+   "tam": [
+    0.5234,
+    0.5178,
+    0.586
+   ],
+   "tris": [
+    2800,
+    2016,
+    806
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "nombre": "PuestoTienda",
+ "textura": "PuestoTienda-color.png",
+ "piezas": [
+  {
+   "nombre": "Puesto",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.4,
+    0.9,
+    2.5
+   ],
+   "tris": [
+    4900,
+    3528,
+    1410
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": "Puesto",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.4,
+    0.9,
+    0.584
+   ],
+   "tris": [
+    1872,
+    842,
+    470
+   ]
+  },
+  {
+   "nombre": "CartelMoneda",
+   "pivote": [
+    0.0,
+    -0.115,
+    1.757
+   ],
+   "padre": "Puesto",
+   "movil": true,
+   "nota": "Balancea hacia delante y atrás alrededor del eje X entre -12° y +12°.",
+   "tam": [
+    0.46,
+    0.1538,
+    0.6969
+   ],
+   "tris": [
+    1520,
+    1094,
+    436
+   ]
+  }
+ ]
+}

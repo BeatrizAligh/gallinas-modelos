@@ -1,0 +1,69 @@
+{
+ "nombre": "BanderinEsquina",
+ "textura": "BanderinEsquina-color.png",
+ "piezas": [
+  {
+   "nombre": "PosteEsquina",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.7547,
+    0.7967,
+    2.5
+   ],
+   "tris": [
+    2444,
+    1372,
+    490
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "padre": "PosteEsquina",
+   "movil": true,
+   "nota": "Ondea alrededor del eje Z del palo entre -9 y +9 grados.",
+   "tam": [
+    1.2098,
+    0.3265,
+    0.996
+   ],
+   "tris": [
+    676,
+    304,
+    120
+   ]
+  },
+  {
+   "nombre": "HuellaBanderin",
+   "pivote": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "padre": "Equipo",
+   "movil": false,
+   "nota": "Acompaña el giro de Equipo sobre Z de -9 a +9 grados.",
+   "tam": [
+    0.9795,
+    0.2541,
+    0.8492
+   ],
+   "tris": [
+    736,
+    330,
+    132
+   ]
+  }
+ ]
+}

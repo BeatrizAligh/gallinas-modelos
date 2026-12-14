@@ -1,0 +1,18 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "HuevoNormal: [0.78, 0.78, 1.0] m, base z=-0.500",
+  "HuevoNormal: tris [1344, 604, 240]",
+  "HuevoDorado: [0.78, 0.78, 1.0] m, base z=-0.500",
+  "HuevoDorado: tris [2424, 1090, 696]",
+  "HuevoPodrido: [0.78, 0.78, 1.0] m, base z=-0.500",
+  "HuevoPodrido: tris [1728, 776, 310]",
+  "HuevoMaiz: [0.78, 0.78, 1.0] m, base z=-0.500",
+  "HuevoMaiz: tris [3000, 1686, 862]",
+  "Mosca: [0.12, 0.098, 0.102] m, base z=-0.035",
+  "Mosca: tris [454, 284, 128]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: cuatro huevos con la misma forma, pivote al centro y mosca correcta"
+}

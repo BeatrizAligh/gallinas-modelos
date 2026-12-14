@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "PosteEsquina: [0.755, 0.797, 2.5] m, base z=-0.000",
+  "PosteEsquina: tris [2444, 1372, 490]",
+  "Equipo: [1.21, 0.326, 0.996] m, base z=-0.567",
+  "Equipo: tris [676, 304, 120]",
+  "HuellaBanderin: [0.98, 0.254, 0.849] m, base z=-0.416",
+  "HuellaBanderin: tris [736, 330, 132]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: poste, banderín y huella fieles, sin defectos"
+}

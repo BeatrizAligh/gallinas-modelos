@@ -1,0 +1,27 @@
+{
+ "nombre": "BolaComida",
+ "textura": "BolaComida-color.png",
+ "piezas": [
+  {
+   "nombre": "BolaComida",
+   "pivote": [
+    0.0,
+    0.0,
+    0.8
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Rueda libremente 360 grados sobre cualquier eje horizontal que pase por el centro.",
+   "tam": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "tris": [
+    5500,
+    2474,
+    1582
+   ]
+  }
+ ]
+}

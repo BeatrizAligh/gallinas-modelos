@@ -1,0 +1,12 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "CepoBase: [0.95, 0.95, 0.269] m, base z=-0.000",
+  "CepoBase: tris [2292, 1648, 658]",
+  "Mandibula: [0.846, 0.417, 0.161] m, base z=-0.055",
+  "Mandibula: tris [1530, 688, 440]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: base y mandíbula correctas; la mandíbula gira hacia arriba sin atravesar la base"
+}

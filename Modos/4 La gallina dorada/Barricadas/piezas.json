@@ -1,0 +1,69 @@
+{
+ "nombre": "Barricadas",
+ "textura": "Barricadas-color.png",
+ "piezas": [
+  {
+   "nombre": "CajaGranja",
+   "pivote": [
+    -2.8,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "tris": [
+    1468,
+    660,
+    422
+   ]
+  },
+  {
+   "nombre": "Barricada",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    3.0,
+    1.0,
+    2.0823
+   ],
+   "tris": [
+    3834,
+    2760,
+    1104
+   ]
+  },
+  {
+   "nombre": "CajaLona",
+   "pivote": [
+    3.05,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "tris": [
+    2866,
+    2062,
+    824
+   ]
+  }
+ ]
+}

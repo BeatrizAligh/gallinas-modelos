@@ -1,0 +1,90 @@
+{
+ "nombre": "ArcoEntrada",
+ "textura": "ArcoEntrada-color.png",
+ "piezas": [
+  {
+   "nombre": "Arco",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    4.6296,
+    1.3444,
+    5.2619
+   ],
+   "tris": [
+    4444,
+    2798,
+    1278
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    0.0,
+    0.0,
+    4.391
+   ],
+   "padre": "Arco",
+   "movil": true,
+   "nota": "Ondea en torno al eje X entre -3° y +3° desde el borde superior.",
+   "tam": [
+    2.094,
+    0.102,
+    1.85
+   ],
+   "tris": [
+    820,
+    368,
+    146
+   ]
+  },
+  {
+   "nombre": "GallinaPancarta",
+   "pivote": [
+    0.0,
+    0.0,
+    4.391
+   ],
+   "padre": "Equipo",
+   "movil": false,
+   "nota": "Acompaña el giro de Equipo alrededor de X entre -3° y +3°.",
+   "tam": [
+    1.0934,
+    0.186,
+    1.3937
+   ],
+   "tris": [
+    848,
+    380,
+    242
+   ]
+  },
+  {
+   "nombre": "Farolito",
+   "pivote": [
+    2.058,
+    0.0,
+    4.008
+   ],
+   "padre": "Arco",
+   "movil": true,
+   "nota": "Se balancea alrededor del eje X del gancho entre -14° y +14°.",
+   "tam": [
+    0.702,
+    0.702,
+    1.2674
+   ],
+   "tris": [
+    1348,
+    606,
+    338
+   ]
+  }
+ ]
+}

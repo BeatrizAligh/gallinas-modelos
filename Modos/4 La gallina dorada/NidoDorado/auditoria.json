@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "NidoDorado: [1.262, 1.3, 0.438] m, base z=-0.000",
+  "NidoDorado: tris [3960, 2850, 1138]",
+  "Equipo: [1.3, 1.296, 0.402] m, base z=0.048",
+  "Equipo: tris [1176, 528, 294]",
+  "HuevoDorado: [0.16, 0.16, 0.2] m, base z=0.000",
+  "HuevoDorado: tris [420, 188, 74]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: nido trenzado, base, cinta y huevo fieles al concept"
+}

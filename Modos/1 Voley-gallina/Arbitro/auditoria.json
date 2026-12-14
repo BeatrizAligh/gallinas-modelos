@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [
+  "BanderaMano: 1.4 % de caras coplanares encimadas (posible parpadeo)"
+ ],
+ "datos": [
+  "textura 1024x1024",
+  "GorraArbitro: [0.285, 0.376, 0.192] m, base z=-0.017",
+  "GorraArbitro: tris [1512, 680, 304]",
+  "Silbato: [0.118, 0.168, 0.062] m, base z=-0.027",
+  "Silbato: tris [1340, 602, 240]",
+  "BanderaMano: [0.306, 0.078, 0.35] m, base z=-0.069",
+  "BanderaMano: tris [580, 290, 166]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: gorra, silbato y bandera correctos; BanderaMano sin caras coplanares visibles (1 triángulo de 580)"
+}

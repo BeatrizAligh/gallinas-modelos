@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Tomate: [0.236, 0.238, 0.24] m, base z=-0.120",
+  "Tomate: tris [590, 264, 118]",
+  "Huevo: [0.161, 0.161, 0.2] m, base z=-0.100",
+  "Huevo: tris [372, 166, 66]",
+  "Grano: [0.114, 0.115, 0.12] m, base z=-0.060",
+  "Grano: tris [204, 90, 60]",
+  "Sandia: [0.528, 0.528, 0.6] m, base z=-0.300",
+  "Sandia: tris [1008, 452, 180]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: tomate, huevo, grano y sandía fieles y con pivote al centro"
+}

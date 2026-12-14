@@ -1,0 +1,18 @@
+{
+ "mal": [],
+ "ojo": [
+  "pieza no pedida: ManillarCatapulta"
+ ],
+ "datos": [
+  "textura 1024x1024",
+  "CatapultaBase: [0.803, 0.666, 0.698] m, base z=-0.000",
+  "CatapultaBase: tris [3600, 2268, 1036]",
+  "ManillarCatapulta: [0.724, 0.642, 0.895] m, base z=0.166",
+  "ManillarCatapulta: tris [1100, 618, 316]",
+  "BrazoCatapulta: [0.434, 0.714, 0.328] m, base z=-0.092",
+  "BrazoCatapulta: tris [1504, 944, 432]",
+  "SandiaCatapulta: [0.34, 0.338, 0.365] m, base z=-0.161",
+  "SandiaCatapulta: tris [850, 426, 152]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14 (2.ª vuelta): manillar para usarla en el piso; travesaño bajado, 0 cruces de -14° a +75°, separación mínima 0,05"
+}

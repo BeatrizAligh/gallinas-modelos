@@ -1,0 +1,48 @@
+{
+ "nombre": "ComidaEspecial",
+ "textura": "ComidaEspecial-color.png",
+ "piezas": [
+  {
+   "nombre": "RegaderaTomates",
+   "pivote": [
+    -0.36,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Flota ±0,04 m en Z mientras gira 360° alrededor del eje Z local.",
+   "tam": [
+    0.7951,
+    0.7058,
+    0.8
+   ],
+   "tris": [
+    2998,
+    2158,
+    862
+   ]
+  },
+  {
+   "nombre": "CalabazaBomba",
+   "pivote": [
+    0.36,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Flota ±0,04 m en Z mientras gira 360° alrededor del eje Z local.",
+   "tam": [
+    0.5428,
+    0.5591,
+    0.7
+   ],
+   "tris": [
+    2800,
+    1260,
+    806
+   ]
+  }
+ ]
+}

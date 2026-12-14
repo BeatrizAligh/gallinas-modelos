@@ -1,0 +1,10 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "RampaPaja: [1.5, 1.6, 0.788] m, base z=-0.000",
+  "RampaPaja: tris [3600, 2268, 1036]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: rampa sube de 0 a 0,6 m (medido) con pacas y tablones, fiel al concept"
+}

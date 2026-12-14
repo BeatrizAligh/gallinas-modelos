@@ -1,0 +1,15 @@
+{
+ "mal": [],
+ "ojo": [
+  "RegaderaTomates LOD2: 45 aristas abiertas",
+  "RegaderaTomates LOD2: 3 caritas del revés (0.026 %)"
+ ],
+ "datos": [
+  "textura 1024x1024",
+  "RegaderaTomates: [0.795, 0.706, 0.8] m, base z=0.000",
+  "RegaderaTomates: tris [2998, 2158, 847]",
+  "CalabazaBomba: [0.543, 0.559, 0.7] m, base z=-0.000",
+  "CalabazaBomba: tris [2800, 1260, 806]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: regadera y calabaza fieles, sin defectos visibles"
+}

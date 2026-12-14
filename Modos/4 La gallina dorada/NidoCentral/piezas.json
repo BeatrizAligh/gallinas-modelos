@@ -1,0 +1,90 @@
+{
+ "nombre": "NidoCentral",
+ "textura": "NidoCentral-color.png",
+ "piezas": [
+  {
+   "nombre": "NidoCentral",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.2,
+    2.2,
+    0.842
+   ],
+   "tris": [
+    5936,
+    4272,
+    1708
+   ]
+  },
+  {
+   "nombre": "MastilCentral",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": "NidoCentral",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.8892,
+    0.3185,
+    3.0118
+   ],
+   "tris": [
+    1312,
+    826,
+    376
+   ]
+  },
+  {
+   "nombre": "BanderaDorada",
+   "pivote": [
+    -0.163,
+    0.635,
+    3.062
+   ],
+   "padre": "MastilCentral",
+   "movil": true,
+   "nota": "Ondea alrededor de Z entre -8° y +8° junto con el travesaño.",
+   "tam": [
+    1.2467,
+    0.1777,
+    0.7881
+   ],
+   "tris": [
+    838,
+    422,
+    240
+   ]
+  },
+  {
+   "nombre": "Veleta",
+   "pivote": [
+    -0.163,
+    0.635,
+    3.495
+   ],
+   "padre": "MastilCentral",
+   "movil": true,
+   "nota": "Gira libremente 360° sobre el eje vertical Z del mástil.",
+   "tam": [
+    0.897,
+    0.35,
+    0.8
+   ],
+   "tris": [
+    1522,
+    1094,
+    436
+   ]
+  }
+ ]
+}

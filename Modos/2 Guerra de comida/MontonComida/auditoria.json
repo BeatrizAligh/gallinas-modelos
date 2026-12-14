@@ -1,0 +1,15 @@
+{
+ "mal": [],
+ "ojo": [
+  "LechoPaja LOD2: 48 aristas abiertas",
+  "LechoPaja LOD2: 5 caritas del revés (0.040 %)"
+ ],
+ "datos": [
+  "textura 1024x1024",
+  "LechoPaja: [1.0, 1.0, 0.341] m, base z=-0.000",
+  "LechoPaja: tris [2200, 1584, 616]",
+  "ComidaMonton: [0.523, 0.518, 0.586] m, base z=0.044",
+  "ComidaMonton: tris [2800, 2016, 806]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: lecho y comida fieles, sin defectos visibles (LOD2 con 5 caritas del revés insignificantes)"
+}

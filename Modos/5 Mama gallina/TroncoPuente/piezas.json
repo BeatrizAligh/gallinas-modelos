@@ -1,0 +1,27 @@
+{
+ "nombre": "TroncoPuente",
+ "textura": "TroncoPuente-color.png",
+ "piezas": [
+  {
+   "nombre": "TroncoPuente",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    3.9999,
+    0.9,
+    0.9778
+   ],
+   "tris": [
+    3600,
+    2592,
+    906
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "PosteRed: [1.192, 0.557, 1.544] m, base z=-0.000",
+  "PosteRed: tris [2542, 1600, 730]",
+  "ZocaloRed: [8.0, 0.35, 0.55] m, base z=-0.000",
+  "ZocaloRed: tris [2552, 1148, 514]",
+  "MallaRed: [8.0, 0.151, 0.8] m, base z=-0.685",
+  "MallaRed: tris [5808, 2612, 1672]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: poste, zócalo y malla cerrados y fieles al concept, dos postes encajan con la malla"
+}

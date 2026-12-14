@@ -1,0 +1,48 @@
+{
+ "nombre": "Cepo",
+ "textura": "Cepo-color.png",
+ "piezas": [
+  {
+   "nombre": "CepoBase",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.95,
+    0.95,
+    0.2694
+   ],
+   "tris": [
+    2292,
+    1648,
+    658
+   ]
+  },
+  {
+   "nombre": "Mandibula",
+   "pivote": [
+    0.0,
+    0.0,
+    0.165
+   ],
+   "padre": "CepoBase",
+   "movil": true,
+   "nota": "Gira de 0 a -85 grados sobre X local para cerrar, con la otra copia girada 180 grados sobre Z.",
+   "tam": [
+    0.846,
+    0.4165,
+    0.161
+   ],
+   "tris": [
+    1530,
+    688,
+    440
+   ]
+  }
+ ]
+}

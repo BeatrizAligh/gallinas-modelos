@@ -1,0 +1,18 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "Refugio: [4.616, 4.613, 2.551] m, base z=-0.000",
+  "Refugio: tris [3480, 2434, 2170]",
+  "TechoRefugio: [5.2, 5.2, 1.404] m, base z=-0.000",
+  "TechoRefugio: tris [4482, 2508, 1956]",
+  "BanderinRefugio: [1.463, 0.285, 0.752] m, base z=-0.062",
+  "BanderinRefugio: tris [560, 438, 272]",
+  "FarolRefugio: [0.53, 0.53, 0.695] m, base z=-0.681",
+  "FarolRefugio: tris [1200, 672, 466]",
+  "BebederoRefugio: [0.5, 0.5, 0.382] m, base z=-0.000",
+  "BebederoRefugio: tris [1176, 658, 458]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: refugio con techo, banderín, farol y bebedero correctos"
+}

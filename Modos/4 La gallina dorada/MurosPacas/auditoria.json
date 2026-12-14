@@ -1,0 +1,18 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Paca: [1.4, 0.7, 0.9] m, base z=-0.000",
+  "Paca: tris [1264, 794, 362]",
+  "MuroBajo: [2.8, 0.7, 0.9] m, base z=-0.000",
+  "MuroBajo: tris [1618, 1164, 464]",
+  "MuroAlto: [2.8, 0.7, 1.8] m, base z=-0.000",
+  "MuroAlto: tris [2532, 1594, 728]",
+  "MuroEsquina: [2.1, 2.1, 1.8] m, base z=-0.000",
+  "MuroEsquina: tris [2744, 1974, 788]",
+  "MuroVentana: [2.8, 0.7, 1.8] m, base z=-0.000",
+  "MuroVentana: tris [2504, 1800, 720]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: pacas y muros fieles, mallas cerradas y separadas en fila"
+}

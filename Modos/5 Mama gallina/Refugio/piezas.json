@@ -1,0 +1,111 @@
+{
+ "nombre": "Refugio",
+ "textura": "Refugio-color.png",
+ "piezas": [
+  {
+   "nombre": "Refugio",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    4.616,
+    4.6127,
+    2.5514
+   ],
+   "tris": [
+    3480,
+    2434,
+    2170
+   ]
+  },
+  {
+   "nombre": "TechoRefugio",
+   "pivote": [
+    0.0,
+    0.0,
+    2.3535
+   ],
+   "padre": "Refugio",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    5.2,
+    5.2,
+    1.4043
+   ],
+   "tris": [
+    4482,
+    2508,
+    1956
+   ]
+  },
+  {
+   "nombre": "BanderinRefugio",
+   "pivote": [
+    0.0,
+    0.0,
+    3.31
+   ],
+   "padre": "TechoRefugio",
+   "movil": true,
+   "nota": "Ondea sobre el eje Z del palo entre -5 y 5 grados.",
+   "tam": [
+    1.4625,
+    0.2845,
+    0.752
+   ],
+   "tris": [
+    560,
+    438,
+    272
+   ]
+  },
+  {
+   "nombre": "FarolRefugio",
+   "pivote": [
+    -0.57,
+    -0.19,
+    2.079
+   ],
+   "padre": "Refugio",
+   "movil": true,
+   "nota": "Balancea sobre el eje Y del gancho entre -12 y 12 grados.",
+   "tam": [
+    0.53,
+    0.53,
+    0.6948
+   ],
+   "tris": [
+    1200,
+    672,
+    466
+   ]
+  },
+  {
+   "nombre": "BebederoRefugio",
+   "pivote": [
+    0.43,
+    -1.28,
+    0.151
+   ],
+   "padre": "Refugio",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.5,
+    0.5,
+    0.3823
+   ],
+   "tris": [
+    1176,
+    658,
+    458
+   ]
+  }
+ ]
+}

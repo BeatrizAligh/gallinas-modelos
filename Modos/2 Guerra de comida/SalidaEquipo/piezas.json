@@ -1,0 +1,132 @@
+{
+ "nombre": "SalidaEquipo",
+ "textura": "SalidaEquipo-color.png",
+ "piezas": [
+  {
+   "nombre": "SueloSalida",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    8.9997,
+    9.0,
+    0.08
+   ],
+   "tris": [
+    1808,
+    812,
+    324
+   ]
+  },
+  {
+   "nombre": "PacaSalida",
+   "pivote": [
+    0.0,
+    4.75,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.1,
+    0.5,
+    0.45
+   ],
+   "tris": [
+    1300,
+    584,
+    234
+   ]
+  },
+  {
+   "nombre": "TacoSalida",
+   "pivote": [
+    -0.785,
+    4.655,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "tris": [
+    300,
+    134,
+    60
+   ]
+  },
+  {
+   "nombre": "MastilSalida",
+   "pivote": [
+    -0.785,
+    4.655,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.3945,
+    0.3894,
+    3.4
+   ],
+   "tris": [
+    1170,
+    526,
+    336
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    -0.785,
+    4.655,
+    2.705
+   ],
+   "padre": "MastilSalida",
+   "movil": true,
+   "nota": "Ondea girando sobre Z entre -14 y +14 grados en el eje del mástil.",
+   "tam": [
+    1.3,
+    0.305,
+    0.9004
+   ],
+   "tris": [
+    452,
+    202,
+    80
+   ]
+  },
+  {
+   "nombre": "TenedorBandera",
+   "pivote": [
+    -0.785,
+    4.655,
+    2.705
+   ],
+   "padre": "Equipo",
+   "movil": false,
+   "nota": "Acompaña al paño por ambas caras.",
+   "tam": [
+    0.327,
+    0.2304,
+    0.6594
+   ],
+   "tris": [
+    328,
+    146,
+    66
+   ]
+  }
+ ]
+}

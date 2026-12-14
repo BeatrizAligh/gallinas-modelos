@@ -1,0 +1,10 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "CollarDorado: [0.264, 0.302, 0.1] m, base z=-0.085",
+  "CollarDorado: tris [1184, 532, 212]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: collar con huevito fiel, aro de 0,24 y pivote en el centro"
+}

@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "NidoCentral: [2.2, 2.2, 0.842] m, base z=-0.000",
+  "NidoCentral: tris [5936, 4272, 1708]",
+  "MastilCentral: [0.889, 0.319, 3.012] m, base z=0.466",
+  "MastilCentral: tris [1312, 826, 376]",
+  "BanderaDorada: [1.247, 0.178, 0.788] m, base z=-0.557",
+  "BanderaDorada: tris [838, 422, 240]",
+  "Veleta: [0.897, 0.35, 0.8] m, base z=-0.095",
+  "Veleta: tris [1522, 1094, 436]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: pedestal, nido, mástil, bandera y veleta fieles al concept"
+}

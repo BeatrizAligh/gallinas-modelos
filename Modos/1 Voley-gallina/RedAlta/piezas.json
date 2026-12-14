@@ -1,0 +1,90 @@
+{
+ "nombre": "RedAlta",
+ "textura": "RedAlta-color.png",
+ "piezas": [
+  {
+   "nombre": "PosteRedAlta",
+   "pivote": [
+    -3.9,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "Instanciar a ambos lados, en X = ±3,90 m, con el puntal hacia -Y y el conjunto derecho reflejado en X.",
+   "tam": [
+    0.4,
+    0.9438,
+    2.6
+   ],
+   "tris": [
+    1832,
+    824,
+    526
+   ]
+  },
+  {
+   "nombre": "ZocaloRedAlta",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    8.0,
+    0.3384,
+    0.9
+   ],
+   "tris": [
+    2396,
+    1078,
+    430
+   ]
+  },
+  {
+   "nombre": "MallaRedAlta",
+   "pivote": [
+    0.0,
+    0.0,
+    2.3266
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Oscila alrededor del eje X entre -10° y +10° desde la banda superior y vuelve a la vertical.",
+   "tam": [
+    7.53,
+    0.1461,
+    1.2
+   ],
+   "tris": [
+    6460,
+    2906,
+    1162
+   ]
+  },
+  {
+   "nombre": "Equipo",
+   "pivote": [
+    -3.9,
+    0.0,
+    2.496
+   ],
+   "padre": "PosteRedAlta",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.5,
+    0.0757,
+    0.1836
+   ],
+   "tris": [
+    248,
+    110,
+    60
+   ]
+  }
+ ]
+}

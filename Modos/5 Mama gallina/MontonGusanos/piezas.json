@@ -1,0 +1,69 @@
+{
+ "nombre": "MontonGusanos",
+ "textura": "MontonGusanos-color.png",
+ "piezas": [
+  {
+   "nombre": "MontonTierra",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.5,
+    1.5,
+    0.4
+   ],
+   "tris": [
+    2478,
+    1114,
+    446
+   ]
+  },
+  {
+   "nombre": "Gusano",
+   "pivote": [
+    0.0147,
+    0.2767,
+    0.3025
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Sube hasta 0,045 m por +Z y vuelve a la base y se balancea ±6 grados en Y desde la base.",
+   "tam": [
+    0.2704,
+    0.226,
+    0.35
+   ],
+   "tris": [
+    1184,
+    532,
+    298
+   ]
+  },
+  {
+   "nombre": "GranosMonton",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.201,
+    0.8554,
+    0.2754
+   ],
+   "tris": [
+    780,
+    350,
+    140
+   ]
+  }
+ ]
+}
