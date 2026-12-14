@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Barril: [0.38, 0.38, 0.6] m, base z=-0.000",
+  "Barril: tris [2704, 1216, 776]",
+  "PaloBatir: [0.128, 0.128, 0.55] m, base z=-0.275",
+  "PaloBatir: tris [592, 266, 106]",
+  "Pano: [0.28, 0.244, 0.067] m, base z=-0.000",
+  "Pano: tris [932, 418, 166]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: barril con aros, palo y paño a cuadros fieles al concept"
+}

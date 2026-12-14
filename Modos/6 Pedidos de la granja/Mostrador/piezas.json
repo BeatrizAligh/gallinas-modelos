@@ -1,0 +1,69 @@
+{
+ "nombre": "Mostrador",
+ "textura": "Mostrador-color.png",
+ "piezas": [
+  {
+   "nombre": "Mostrador",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.2,
+    0.9,
+    3.0
+   ],
+   "tris": [
+    7456,
+    4696,
+    2146
+   ]
+  },
+  {
+   "nombre": "EstrellaMostrador",
+   "pivote": [
+    0.0,
+    -0.121,
+    2.503
+   ],
+   "padre": "Mostrador",
+   "movil": true,
+   "nota": "Al entregar, avanza 0,14 m hacia -Y, gira 360° sobre Y y salta 0,18 m en Z antes de volver.",
+   "tam": [
+    0.55,
+    0.122,
+    0.5242
+   ],
+   "tris": [
+    616,
+    276,
+    110
+   ]
+  },
+  {
+   "nombre": "CampanaServicio",
+   "pivote": [
+    0.626,
+    -0.19,
+    1.0
+   ],
+   "padre": "Mostrador",
+   "movil": true,
+   "nota": "Al pulsar se comprime un 12 % en Z desde la base y rebota hasta recuperar su altura.",
+   "tam": [
+    0.22,
+    0.22,
+    0.157
+   ],
+   "tris": [
+    1152,
+    518,
+    258
+   ]
+  }
+ ]
+}

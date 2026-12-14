@@ -1,0 +1,15 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "Vaca: [1.223, 2.1, 1.5] m, base z=-0.000",
+  "Vaca: tris [8910, 5612, 2564]",
+  "Collar: [0.808, 0.612, 0.656] m, base z=0.577",
+  "Collar: tris [640, 288, 114]",
+  "Cencerro: [0.226, 0.228, 0.274] m, base z=-0.217",
+  "Cencerro: tris [848, 380, 190]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: vaca clara con manchas marrones redondeadas, hocico rosa, cuernos, collar rojo y cencerro dorado separados, idéntica al concept, sin caras rojas ni agujeros y con LODs fieles.",
+ "revisado_anim": "APROBADO por el auditor 2026-12-14: en las 8 animaciones (Idle, Mirar, Comer, Rumiar, Ordeno, Mugir, Contenta, Andar) la malla no se rompe ni se estira, las patas mantienen forma y separación al andar, el collar acompaña al cuello y el cencerro cuelga de él sin atravesarlo ni separarse, y ojos, brillo y boca (sonrisa, boca abierta al mugir) se ven correctos desde el lado y de frente."
+}

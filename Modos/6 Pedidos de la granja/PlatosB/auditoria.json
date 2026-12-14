@@ -1,0 +1,20 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "pure: [0.297, 0.295, 0.16] m, base z=-0.000",
+  "pure: tris [2476, 1832, 1782]",
+  "arepa_queso: [0.294, 0.292, 0.14] m, base z=-0.000",
+  "arepa_queso: tris [2496, 1846, 1402]",
+  "arepa_huevo: [0.297, 0.29, 0.156] m, base z=-0.000",
+  "arepa_huevo: tris [2540, 1878, 1142]",
+  "ajiaco: [0.3, 0.3, 0.139] m, base z=-0.000",
+  "ajiaco: tris [2432, 2248, 1750]",
+  "arepa_hogao: [0.289, 0.291, 0.155] m, base z=-0.000",
+  "arepa_hogao: tris [2416, 1786, 1738]",
+  "changua: [0.3, 0.3, 0.144] m, base z=-0.000",
+  "changua: tris [2500, 1850, 1800]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: las 6 comidas (puré con mantequilla, arepas con queso/huevo/hogao, ajiaco y changua) fieles al concept, sin plato las llanas y con cuenco blanco las sopas, sin caras rotas."
+}

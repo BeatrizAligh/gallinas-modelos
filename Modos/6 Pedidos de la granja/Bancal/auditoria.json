@@ -1,0 +1,22 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Bancal: [1.8, 1.3, 0.35] m, base z=-0.000",
+  "Bancal: tris [3030, 1998, 1908]",
+  "Brote: [0.18, 0.105, 0.15] m, base z=-0.000",
+  "Brote: tris [300, 198, 168]",
+  "MataZanahoria: [0.37, 0.267, 0.45] m, base z=-0.000",
+  "MataZanahoria: tris [1112, 732, 700]",
+  "MataPapa: [0.433, 0.462, 0.45] m, base z=-0.000",
+  "MataPapa: tris [1528, 1008, 768]",
+  "MataLechuga: [0.443, 0.437, 0.32] m, base z=0.000",
+  "MataLechuga: tris [1574, 1452, 1132]",
+  "MataTomate: [0.466, 0.517, 0.75] m, base z=-0.000",
+  "MataTomate: tris [2108, 1738, 1516]",
+  "MataCebolla: [0.265, 0.237, 0.45] m, base z=-0.000",
+  "MataCebolla: tris [936, 616, 420]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: un solo cajón con tierra y las 6 plantas (Brote, zanahoria, papa, lechuga, tomate con tutor, cebolla) sueltas, bien definidas, sin caras rotas y con LODs que conservan la forma."
+}

@@ -1,0 +1,12 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Mortero: [0.42, 0.42, 0.3] m, base z=-0.000",
+  "Mortero: tris [1440, 648, 258]",
+  "Mazo: [0.202, 0.172, 0.334] m, base z=0.000",
+  "Mazo: tris [1040, 468, 186]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: mortero de piedra gris hueco y mazo redondeado de madera, fieles al concept y sin defectos"
+}

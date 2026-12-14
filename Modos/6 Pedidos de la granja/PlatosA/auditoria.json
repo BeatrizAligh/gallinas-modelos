@@ -1,0 +1,28 @@
+{
+ "mal": [],
+ "ojo": [
+  "gaseosa: 2.2 % de caras coplanares encimadas (posible parpadeo)"
+ ],
+ "datos": [
+  "textura 2048x2048",
+  "huevo_frito: [0.314, 0.284, 0.071] m, base z=-0.000",
+  "huevo_frito: tris [2360, 1062, 592]",
+  "mazorca_asada: [0.314, 0.261, 0.146] m, base z=-0.000",
+  "mazorca_asada: tris [2300, 1034, 414]",
+  "mazorca_ahumada: [0.314, 0.261, 0.167] m, base z=-0.000",
+  "mazorca_ahumada: tris [2488, 1118, 714]",
+  "ensalada: [0.3, 0.3, 0.177] m, base z=-0.000",
+  "ensalada: tris [2464, 1384, 708]",
+  "arepa: [0.299, 0.298, 0.073] m, base z=-0.000",
+  "arepa: tris [1668, 750, 300]",
+  "gaseosa: [0.209, 0.14, 0.23] m, base z=-0.000",
+  "gaseosa: tris [2480, 1784, 712]",
+  "queso: [0.309, 0.271, 0.112] m, base z=-0.000",
+  "queso: tris [2040, 918, 366]",
+  "papas_fritas: [0.287, 0.257, 0.13] m, base z=-0.000",
+  "papas_fritas: tris [2068, 1302, 594]",
+  "pericos: [0.3, 0.3, 0.184] m, base z=-0.000",
+  "pericos: tris [2390, 1720, 688]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: las 9 comidas sin plato (con cuenco/jarra donde toca) reconocibles y fieles al concept; la textura de las mazorcas tiene manchas cuadradas algo pixeladas pero a 1-2 m se leen como tostado."
+}

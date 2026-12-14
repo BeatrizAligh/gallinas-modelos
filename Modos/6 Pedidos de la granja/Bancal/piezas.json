@@ -1,0 +1,153 @@
+{
+ "nombre": "Bancal",
+ "textura": "Bancal-color.png",
+ "piezas": [
+  {
+   "nombre": "Bancal",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.8,
+    1.3,
+    0.35
+   ],
+   "tris": [
+    3030,
+    1998,
+    1908
+   ]
+  },
+  {
+   "nombre": "Brote",
+   "pivote": [
+    1.15,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.18,
+    0.1049,
+    0.15
+   ],
+   "tris": [
+    300,
+    198,
+    168
+   ]
+  },
+  {
+   "nombre": "MataZanahoria",
+   "pivote": [
+    1.63,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.3695,
+    0.267,
+    0.45
+   ],
+   "tris": [
+    1112,
+    732,
+    700
+   ]
+  },
+  {
+   "nombre": "MataPapa",
+   "pivote": [
+    2.2,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.4328,
+    0.4617,
+    0.45
+   ],
+   "tris": [
+    1528,
+    1008,
+    768
+   ]
+  },
+  {
+   "nombre": "MataLechuga",
+   "pivote": [
+    2.78,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.4425,
+    0.4374,
+    0.32
+   ],
+   "tris": [
+    1574,
+    1452,
+    1132
+   ]
+  },
+  {
+   "nombre": "MataTomate",
+   "pivote": [
+    3.37,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.4656,
+    0.5169,
+    0.75
+   ],
+   "tris": [
+    2108,
+    1738,
+    1516
+   ]
+  },
+  {
+   "nombre": "MataCebolla",
+   "pivote": [
+    3.89,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.265,
+    0.2374,
+    0.45
+   ],
+   "tris": [
+    936,
+    616,
+    420
+   ]
+  }
+ ]
+}

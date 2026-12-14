@@ -1,0 +1,69 @@
+{
+ "nombre": "BolMezclar",
+ "textura": "BolMezclar-color.png",
+ "piezas": [
+  {
+   "nombre": "Bol",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.62,
+    0.62,
+    0.34
+   ],
+   "tris": [
+    1680,
+    756,
+    302
+   ]
+  },
+  {
+   "nombre": "CucharaMezclar",
+   "pivote": [
+    0.037,
+    0.015,
+    0.167
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Gira 360° sobre Z por la cazoleta mientras su centro recorre una órbita de 4 cm alrededor del eje del bol.",
+   "tam": [
+    0.26,
+    0.1476,
+    0.4672
+   ],
+   "tris": [
+    850,
+    382,
+    152
+   ]
+  },
+  {
+   "nombre": "MezclaBol",
+   "pivote": [
+    0.0,
+    0.0,
+    0.17
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Gira 360° sobre su eje Z central y sube hasta 3 cm por Z desde la posición de reposo.",
+   "tam": [
+    0.5,
+    0.5,
+    0.0741
+   ],
+   "tris": [
+    848,
+    380,
+    152
+   ]
+  }
+ ]
+}

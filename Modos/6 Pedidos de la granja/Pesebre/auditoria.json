@@ -1,0 +1,12 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Pesebre: [1.4, 0.6, 0.65] m, base z=-0.000",
+  "Pesebre: tris [2200, 990, 554]",
+  "HenoPesebre: [1.173, 0.396, 0.3] m, base z=-0.016",
+  "HenoPesebre: tris [2244, 1614, 644]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: cajón hueco con patas cruzadas y heno separado, forma y color del concept"
+}

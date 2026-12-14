@@ -1,0 +1,24 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "quemado: [0.24, 0.216, 0.175] m, base z=0.000",
+  "quemado: tris [1470, 1086, 632]",
+  "pringue: [0.26, 0.215, 0.159] m, base z=-0.000",
+  "pringue: tris [1558, 1152, 1070]",
+  "estropeado: [0.28, 0.28, 0.271] m, base z=-0.000",
+  "estropeado: tris [1740, 1440, 1196]",
+  "plato: [0.42, 0.42, 0.04] m, base z=-0.000",
+  "plato: tris [1360, 1006, 584]",
+  "cuenco: [0.3, 0.3, 0.153] m, base z=-0.000",
+  "cuenco: tris [1680, 1242, 722]",
+  "vaso_agua: [0.14, 0.14, 0.18] m, base z=-0.000",
+  "vaso_agua: tris [1688, 1248, 724]",
+  "vaso: [0.14, 0.14, 0.18] m, base z=-0.000",
+  "vaso: tris [1368, 1012, 588]",
+  "caja_comida: [0.55, 0.4, 0.22] m, base z=-0.000",
+  "caja_comida: tris [1052, 778, 722]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: las 8 piezas (quemado con cara triste, pringue, lechuga mustia, plato, cuenco, vaso con y sin agua, caja de madera hueca) presentes y sin caras rotas; quemado y estropeado son algo angulosos frente al concept pero valen."
+}

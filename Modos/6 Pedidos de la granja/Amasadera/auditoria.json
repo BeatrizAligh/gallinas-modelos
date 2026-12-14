@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [
+  "Harina LOD2: 18 aristas abiertas"
+ ],
+ "datos": [
+  "textura 1024x1024",
+  "Rodillo: [0.55, 0.132, 0.132] m, base z=-0.066",
+  "Rodillo: tris [1020, 458, 182]",
+  "SaquitoHarina: [0.257, 0.239, 0.24] m, base z=-0.000",
+  "SaquitoHarina: tris [1504, 844, 432]",
+  "Harina: [0.7, 0.45, 0.012] m, base z=-0.000",
+  "Harina: tris [300, 134, 90]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: rodillo, saquito con espiga y harina coinciden con el concept y la geometría está limpia"
+}

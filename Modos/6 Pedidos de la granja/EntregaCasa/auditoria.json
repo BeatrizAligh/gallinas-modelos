@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Alfombra: [2.0, 1.3, 0.04] m, base z=-0.000",
+  "Alfombra: tris [1012, 556, 508]",
+  "CajaEntrega: [0.8, 0.6, 0.55] m, base z=-0.000",
+  "CajaEntrega: tris [2152, 1892, 1548]",
+  "CartelEntrega: [0.962, 0.507, 1.5] m, base z=-0.000",
+  "CartelEntrega: tris [2148, 1180, 1080]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: alfombra roja con estrella, caja abierta y hueca con estrella y cartel con estrella/manzana/huevo, todo fiel al concept y sin caras rotas ni flotantes."
+}

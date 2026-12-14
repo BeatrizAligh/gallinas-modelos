@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "Ahumador: [0.893, 0.742, 1.575] m, base z=-0.000",
+  "Ahumador: tris [6446, 5774, 4330]",
+  "PuertaAhumador: [0.605, 0.139, 0.606] m, base z=-0.303",
+  "PuertaAhumador: tris [1370, 766, 574]",
+  "Chimenea: [0.311, 0.262, 0.352] m, base z=-0.000",
+  "Chimenea: tris [1012, 566, 424]",
+  "LenaAhumador: [0.271, 0.336, 0.298] m, base z=-0.000",
+  "LenaAhumador: tris [840, 526, 492]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: caseta con tejas, rejilla, chimenea y leña fieles al concept, sin defectos"
+}

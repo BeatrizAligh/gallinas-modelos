@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "BaseMolino: [1.035, 1.198, 0.621] m, base z=-0.000",
+  "BaseMolino: tris [3800, 2136, 1094]",
+  "MuelaMolino: [0.798, 0.796, 0.625] m, base z=-0.000",
+  "MuelaMolino: tris [2432, 1366, 546]",
+  "SacoMolino: [0.435, 0.408, 0.342] m, base z=-0.000",
+  "SacoMolino: tris [1530, 1100, 384]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: muela, base de madera con patas, musgo y saquito de harina fieles al concept"
+}

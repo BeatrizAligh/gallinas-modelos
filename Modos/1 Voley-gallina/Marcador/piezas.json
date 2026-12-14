@@ -1,0 +1,48 @@
+{
+ "nombre": "Marcador",
+ "textura": "Marcador-color.png",
+ "piezas": [
+  {
+   "nombre": "Marcador",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    3.4458,
+    1.3727,
+    3.81
+   ],
+   "tris": [
+    6000,
+    2700,
+    1080
+   ]
+  },
+  {
+   "nombre": "HuevoMarcador",
+   "pivote": [
+    0.0,
+    0.0,
+    3.719
+   ],
+   "padre": "Marcador",
+   "movil": true,
+   "nota": "Con cada punto salta 0,28 m en +Z y vuelve a su base.",
+   "tam": [
+    0.462,
+    0.462,
+    0.521
+   ],
+   "tris": [
+    400,
+    180,
+    72
+   ]
+  }
+ ]
+}

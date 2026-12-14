@@ -1,0 +1,18 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Fogon: [1.4, 0.86, 0.904] m, base z=-0.004",
+  "Fogon: tris [4488, 3230, 1290]",
+  "Brasas: [0.632, 0.532, 0.386] m, base z=-0.127",
+  "Brasas: tris [882, 632, 252]",
+  "Olla: [0.885, 0.62, 0.44] m, base z=-0.000",
+  "Olla: tris [1296, 816, 372]",
+  "CucharaOlla: [0.375, 0.154, 0.541] m, base z=-0.093",
+  "CucharaOlla: tris [480, 216, 86]",
+  "Caldo: [0.52, 0.52, 0.058] m, base z=-0.023",
+  "Caldo: tris [490, 220, 122]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: fogón de piedras con arco, brasas, olla gris hueca y cuchara coinciden con el concept"
+}

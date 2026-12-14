@@ -1,0 +1,132 @@
+{
+ "nombre": "PlatosB",
+ "textura": "PlatosB-color.png",
+ "piezas": [
+  {
+   "nombre": "pure",
+   "pivote": [
+    -0.4,
+    0.235,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde el apoyo hasta la mano y gira con ella en los tres ejes.",
+   "tam": [
+    0.2974,
+    0.2945,
+    0.16
+   ],
+   "tris": [
+    2476,
+    1832,
+    1782
+   ]
+  },
+  {
+   "nombre": "arepa_queso",
+   "pivote": [
+    0.0,
+    0.235,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde el apoyo hasta la mano y gira con ella en los tres ejes.",
+   "tam": [
+    0.2937,
+    0.292,
+    0.1403
+   ],
+   "tris": [
+    2496,
+    1846,
+    1402
+   ]
+  },
+  {
+   "nombre": "arepa_huevo",
+   "pivote": [
+    0.4,
+    0.235,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde el apoyo hasta la mano y gira con ella en los tres ejes.",
+   "tam": [
+    0.2973,
+    0.2896,
+    0.156
+   ],
+   "tris": [
+    2540,
+    1878,
+    1142
+   ]
+  },
+  {
+   "nombre": "ajiaco",
+   "pivote": [
+    -0.4,
+    -0.235,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde el apoyo hasta la mano y gira con ella en los tres ejes.",
+   "tam": [
+    0.3,
+    0.3,
+    0.1386
+   ],
+   "tris": [
+    2432,
+    2248,
+    1750
+   ]
+  },
+  {
+   "nombre": "arepa_hogao",
+   "pivote": [
+    0.0,
+    -0.235,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde el apoyo hasta la mano y gira con ella en los tres ejes.",
+   "tam": [
+    0.2892,
+    0.2909,
+    0.1549
+   ],
+   "tris": [
+    2416,
+    1786,
+    1738
+   ]
+  },
+  {
+   "nombre": "changua",
+   "pivote": [
+    0.4,
+    -0.235,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde el apoyo hasta la mano y gira con ella en los tres ejes.",
+   "tam": [
+    0.3,
+    0.3,
+    0.144
+   ],
+   "tris": [
+    2500,
+    1850,
+    1800
+   ]
+  }
+ ]
+}

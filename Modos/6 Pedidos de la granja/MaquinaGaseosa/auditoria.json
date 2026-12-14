@@ -1,0 +1,12 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Maquina: [0.479, 0.5, 0.9] m, base z=-0.000",
+  "Maquina: tris [4478, 3938, 2238]",
+  "ManivelaGaseosa: [0.128, 0.1, 0.226] m, base z=-0.185",
+  "ManivelaGaseosa: tris [900, 494, 402]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: máquina roja con depósito crema, manzana, grifo y manivela fieles al concept"
+}

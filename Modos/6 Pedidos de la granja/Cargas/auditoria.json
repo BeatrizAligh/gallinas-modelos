@@ -1,0 +1,20 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "agua: [0.36, 0.36, 0.42] m, base z=-0.000",
+  "agua: tris [2130, 1320, 856]",
+  "saco_maiz: [0.42, 0.399, 0.5] m, base z=-0.000",
+  "saco_maiz: tris [3028, 1876, 1744]",
+  "paca_heno: [0.55, 0.35, 0.35] m, base z=-0.000",
+  "paca_heno: tris [2708, 2348, 1362]",
+  "lena: [0.417, 0.5, 0.382] m, base z=-0.000",
+  "lena: tris [2112, 1466, 1064]",
+  "cesta: [0.42, 0.42, 0.425] m, base z=-0.000",
+  "cesta: tris [2702, 1674, 1088]",
+  "bandeja: [0.75, 0.45, 0.16] m, base z=-0.000",
+  "bandeja: tris [1484, 1150, 746]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: las 6 cargas (balde con agua, saco con mazorcas, paca atada, haz de leña, cesta hueca, bandeja hueca) sueltas y reconocibles; la bandeja es algo más baja y simple que la del concept."
+}

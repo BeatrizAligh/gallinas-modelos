@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Plancha: [1.2, 0.75, 0.281] m, base z=-0.000",
+  "Plancha: tris [1672, 1202, 420]",
+  "GanchoEspatula: [0.131, 0.084, 0.084] m, base z=-0.042",
+  "GanchoEspatula: tris [216, 96, 60]",
+  "Espatula: [0.071, 0.182, 0.42] m, base z=-0.379",
+  "Espatula: tris [840, 378, 168]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: plancha negra con asa de madera y espátula colgada fieles al concept"
+}

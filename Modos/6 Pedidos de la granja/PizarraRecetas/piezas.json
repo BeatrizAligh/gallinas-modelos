@@ -1,0 +1,27 @@
+{
+ "nombre": "PizarraRecetas",
+ "textura": "PizarraRecetas-color.png",
+ "piezas": [
+  {
+   "nombre": "PizarraRecetas",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    4.2,
+    2.0938,
+    4.3
+   ],
+   "tris": [
+    8000,
+    5040,
+    2304
+   ]
+  }
+ ]
+}
