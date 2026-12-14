@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "PilaPlatos: [0.42, 0.42, 0.246] m, base z=-0.000",
+  "PilaPlatos: tris [1984, 892, 498]",
+  "Mantel: [0.52, 0.52, 0.012] m, base z=-0.000",
+  "Mantel: tris [508, 228, 90]",
+  "Campanilla: [0.2, 0.2, 0.167] m, base z=-0.000",
+  "Campanilla: tris [1184, 532, 298]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: pila de platos, mantel a cuadros y campanilla fieles al concept"
+}

@@ -1,0 +1,90 @@
+{
+ "nombre": "Ahumador",
+ "textura": "Ahumador-color.png",
+ "piezas": [
+  {
+   "nombre": "Ahumador",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.8931,
+    0.7415,
+    1.575
+   ],
+   "tris": [
+    6446,
+    5774,
+    4330
+   ]
+  },
+  {
+   "nombre": "PuertaAhumador",
+   "pivote": [
+    -0.2744,
+    -0.3193,
+    0.802
+   ],
+   "padre": "Ahumador",
+   "movil": true,
+   "nota": "Gira sobre la bisagra izquierda en Z de 0 a -100 grados hacia fuera.",
+   "tam": [
+    0.6048,
+    0.1392,
+    0.606
+   ],
+   "tris": [
+    1370,
+    766,
+    574
+   ]
+  },
+  {
+   "nombre": "Chimenea",
+   "pivote": [
+    0.0101,
+    -0.1206,
+    1.548
+   ],
+   "padre": "Ahumador",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.3111,
+    0.2616,
+    0.352
+   ],
+   "tris": [
+    1012,
+    566,
+    424
+   ]
+  },
+  {
+   "nombre": "LenaAhumador",
+   "pivote": [
+    0.5034,
+    -0.0853,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.271,
+    0.3359,
+    0.298
+   ],
+   "tris": [
+    840,
+    526,
+    492
+   ]
+  }
+ ]
+}

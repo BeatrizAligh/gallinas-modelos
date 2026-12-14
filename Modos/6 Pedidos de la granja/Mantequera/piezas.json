@@ -1,0 +1,69 @@
+{
+ "nombre": "Mantequera",
+ "textura": "Mantequera-color.png",
+ "piezas": [
+  {
+   "nombre": "Barril",
+   "pivote": [
+    -0.3,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.38,
+    0.38,
+    0.6
+   ],
+   "tris": [
+    2704,
+    1216,
+    776
+   ]
+  },
+  {
+   "nombre": "PaloBatir",
+   "pivote": [
+    -0.3,
+    0.0,
+    0.564
+   ],
+   "padre": "Barril",
+   "movil": true,
+   "nota": "Se desplaza verticalmente en Z entre -0,075 y +0,075 m respecto al centro, con 0,15 m de recorrido.",
+   "tam": [
+    0.128,
+    0.128,
+    0.55
+   ],
+   "tris": [
+    592,
+    266,
+    106
+   ]
+  },
+  {
+   "nombre": "Pano",
+   "pivote": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.28,
+    0.2436,
+    0.0673
+   ],
+   "tris": [
+    932,
+    418,
+    166
+   ]
+  }
+ ]
+}

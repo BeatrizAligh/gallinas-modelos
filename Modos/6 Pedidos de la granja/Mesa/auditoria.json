@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Mesa: [1.4, 0.9, 0.91] m, base z=-0.000",
+  "Mesa: tris [2560, 1152, 460]",
+  "TablaPicar: [0.62, 0.4, 0.05] m, base z=-0.000",
+  "TablaPicar: tris [696, 312, 124]",
+  "Cuchillo: [0.106, 0.36, 0.08] m, base z=-0.033",
+  "Cuchillo: tris [584, 262, 104]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: mesa, tabla y cuchillo fieles al concept, sin caras rojas ni piezas rotas"
+}

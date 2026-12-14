@@ -18,4 +18,5 @@ de editar un archivo para que dos personas no trabajen el mismo a la vez.
 - `Personajes/` — granjeros
 - `Girasoles/`, `Mazanos/` — vegetación animada
 - `Props/` — objetos
+- `Modos/` — modelos de cada modo de juego (textura, `.blend`, LODs y revisión), por carpetas
 - `*.py` — scripts de Blender CLI

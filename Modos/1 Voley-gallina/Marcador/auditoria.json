@@ -1,0 +1,12 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Marcador: [3.446, 1.373, 3.81] m, base z=-0.000",
+  "Marcador: tris [6000, 2700, 1080]",
+  "HuevoMarcador: [0.462, 0.462, 0.521] m, base z=0.000",
+  "HuevoMarcador: tris [400, 180, 72]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: marcador con paneles rojo y azul lisos, tejado, huevo y piedras fieles al concept"
+}

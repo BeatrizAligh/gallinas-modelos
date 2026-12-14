@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "Mostrador: [2.2, 0.9, 3.0] m, base z=-0.000",
+  "Mostrador: tris [7456, 4696, 2146]",
+  "EstrellaMostrador: [0.55, 0.122, 0.524] m, base z=-0.262",
+  "EstrellaMostrador: tris [616, 276, 110]",
+  "CampanaServicio: [0.22, 0.22, 0.157] m, base z=-0.000",
+  "CampanaServicio: tris [1152, 518, 258]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: mostrador con toldo de rayas, cartel con estrella y campana fieles al concept"
+}

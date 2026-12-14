@@ -1,0 +1,48 @@
+{
+ "nombre": "Mortero",
+ "textura": "Mortero-color.png",
+ "piezas": [
+  {
+   "nombre": "Mortero",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.42,
+    0.42,
+    0.3
+   ],
+   "tris": [
+    1440,
+    648,
+    258
+   ]
+  },
+  {
+   "nombre": "Mazo",
+   "pivote": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Sube y baja 0,045 m en Z y gira 360° alrededor de Z por la punta inferior.",
+   "tam": [
+    0.2024,
+    0.1717,
+    0.3337
+   ],
+   "tris": [
+    1040,
+    468,
+    186
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "nombre": "FogonOlla",
+ "textura": "FogonOlla-color.png",
+ "piezas": [
+  {
+   "nombre": "Fogon",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.4,
+    0.86,
+    0.9042
+   ],
+   "tris": [
+    4488,
+    3230,
+    1290
+   ]
+  },
+  {
+   "nombre": "Brasas",
+   "pivote": [
+    0.0,
+    -0.12,
+    0.24
+   ],
+   "padre": "Fogon",
+   "movil": true,
+   "nota": "Hacer latir la intensidad de la luz naranja del 70 al 100 % sin desplazar el pivote en XYZ.",
+   "tam": [
+    0.6321,
+    0.5316,
+    0.3855
+   ],
+   "tris": [
+    882,
+    632,
+    252
+   ]
+  },
+  {
+   "nombre": "Olla",
+   "pivote": [
+    0.0,
+    0.0,
+    0.9
+   ],
+   "padre": "Fogon",
+   "movil": true,
+   "nota": "Temblar en torno a Z ±2° y oscilar verticalmente de 0 a 2 mm.",
+   "tam": [
+    0.8853,
+    0.62,
+    0.44
+   ],
+   "tris": [
+    1296,
+    816,
+    372
+   ]
+  },
+  {
+   "nombre": "CucharaOlla",
+   "pivote": [
+    -0.035,
+    -0.016,
+    1.167
+   ],
+   "padre": "Olla",
+   "movil": true,
+   "nota": "Girar 360° sobre Z por la cazoleta mientras esta recorre un círculo de radio 38 mm alrededor del centro de la olla.",
+   "tam": [
+    0.3745,
+    0.1538,
+    0.5413
+   ],
+   "tris": [
+    480,
+    216,
+    86
+   ]
+  },
+  {
+   "nombre": "Caldo",
+   "pivote": [
+    0.0,
+    0.0,
+    1.12
+   ],
+   "padre": "Olla",
+   "movil": true,
+   "nota": "Subir y bajar 3 mm sobre Z para simular el hervor.",
+   "tam": [
+    0.52,
+    0.52,
+    0.0582
+   ],
+   "tris": [
+    490,
+    220,
+    122
+   ]
+  }
+ ]
+}

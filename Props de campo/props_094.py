@@ -31,6 +31,10 @@ Clips (30 fps):
                    Idle (cerradas, tiemblan con el viento, 4 s) y Sacudida (se entreabren de golpe y vuelven, 1,4 s).
                    Cada hoja con su textura (A = Puerta_Granero-color, B = Puerta_Granero_2-color).
   madera (1.2)     Comedero, Maderos 1-5, Tocones 1-9, Troncos 1-9, Barriles 1-7: LODs.
+  municion (1.3.1) Caja de munición (../Props de personaje y Gallinas/Retopo/Moniciones.fbx): LODs.
+  clasico (1.3.1)  Fuente SIN agua (se quitan sus dos discos; el agua la pone el juego) con fondo en la copa: LODs.
+                   Banderin del nido: Idle (tela al viento, pluma que cuelga, 4 s). Juncos: Idle_Viento (3,8 s) + Sacudida.
+  puenteabeja (1.3.1)  Abeja: rig (cuerpo, abdomen, alas, antenas, patas), clips Vuelo, Avance, Posada y Enfado. Puente: LODs.
 """
 import bpy, bmesh, sys, os, math, glob
 import numpy as np
@@ -40,7 +44,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SOLO = next((set(a.split("=", 1)[1].split(",")) for a in argv if a.startswith("solo=")), None)
 VISTAS = next((a.split("=", 1)[1] for a in argv if a.startswith("vistas=")), None)
-GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion", "granja", "granero", "madera"]
+GRUPOS = [a for a in argv if "=" not in a and a not in ("sinparar", "diag")] or ["arbustos", "maizales", "maizdanado", "espantapajaros", "tractor", "carretilla", "nido", "arboles", "finales", "nuevos", "ambiente", "decoracion", "granja", "granero", "madera", "municion", "clasico", "puenteabeja"]
 FPS = 30
 TOPE_P999, TOPE_MAX = 0.06, 0.15   # estiramiento de aristas permitido (6 % casi todas, 15 % la peor)
 RESUMEN = []
@@ -238,10 +242,10 @@ def estiramiento(o, arm, act):
     return float(np.percentile(peor, 99.9)), float(peor.max())
 
 
-def revisar(nombre, o, arm, acts):
+def revisar(nombre, o, arm, acts, topes=(TOPE_P999, TOPE_MAX)):
     for a in acts:
         p, mx = estiramiento(o, arm, a)
-        estado = "OK" if (p <= TOPE_P999 and mx <= TOPE_MAX) else "FALLA"
+        estado = "OK" if (p <= topes[0] and mx <= topes[1]) else "FALLA"
         RESUMEN.append(f"{nombre}/{a.name}: estiramiento p99.9={p * 100:.2f}% max={mx * 100:.2f}% {estado}")
         print(RESUMEN[-1])
         if estado == "FALLA" and "sinparar" not in argv:
@@ -1257,6 +1261,248 @@ def g_madera():
     for n in range(1, 8):
         if quiere(f"Barril{n}"):
             estatico(f"Barril{n}", P("barril", f"{n}_barril.fbx"), P("barril", f"Color-{n}_barril.png"), P("barril", "Animados", f"Barril{n}_LOD.fbx"), [3000, 1200, 500])
+
+
+def g_municion():
+    d = os.path.join(os.path.dirname(BASE), "Props de personaje y Gallinas")
+    estatico("Municion", os.path.join(d, "Retopo", "Moniciones.fbx"), os.path.join(d, "Retopo", "Municion-color.png"),
+             os.path.join(d, "Animados", "Municion_LOD.fbx"), [6000, 2400, 1000])
+
+
+# ------------------------------------------------------------------ 1.3.1: fuente, banderín del nido y juncos (modo Clásico)
+
+# Medidas de la fuente en metros de la malla (recentrada por importar()).
+F_CENTRO = (0.0045, -0.0055)
+F_AGUA = (0.196, 0.487)     # altura de los discos de agua del pilón y de la copa
+
+
+def fuente_sin_agua(o):
+    """Borra los dos discos de agua pintada. Tapaban dos huecos: la base de la columna acaba en astillas (se cambia por un
+    pedestal) y la copa no tiene fondo (se le pone uno). Las piezas nuevas usan el color de piedra del suelo del pilón."""
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    uvl = bm.loops.layers.uv.active
+    agua = [f for f in bm.faces if abs(f.normal.z) > 0.95 and any(all(abs(v.co.z - z) < 0.002 for v in f.verts) for z in F_AGUA)]
+    assert 40 <= len(agua) <= 60, f"fuente: {len(agua)} caras de agua (se esperaban 49)"
+    suelo = max((f for f in bm.faces if all(abs(v.co.z - 0.01) < 0.002 for v in f.verts)), key=lambda f: f.calc_area())
+    uv = sum((l[uvl].uv for l in suelo.loops), Vector((0, 0))) / len(suelo.loops)
+    def eje(v): return math.hypot(v.co.x - F_CENTRO[0], v.co.y - F_CENTRO[1])
+    # astillas: lo que hay bajo la base de la columna, entre el suelo y la línea del agua
+    ast = [f for f in bm.faces if all(eje(v) < 0.14 and v.co.z < 0.189 for v in f.verts) and not all(v.co.z < 0.013 for v in f.verts)]
+    bmesh.ops.delete(bm, geom=list(set(agua + ast)), context="FACES")
+    viejas = set(bm.faces)
+    for r1, r2, z0, z1 in ((0.112, 0.100, 0.006, 0.192), (0.160, 0.178, 0.378, 0.432)):
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=r1, radius2=r2, depth=z1 - z0,
+                              matrix=Matrix.Translation((F_CENTRO[0], F_CENTRO[1], (z0 + z1) / 2)))
+    for f in bm.faces:
+        if f not in viejas:
+            f.smooth = abs(f.normal.z) < 0.5
+            for l in f.loops:
+                l[uvl].uv = uv
+    bm.to_mesh(o.data); bm.free()
+    RESUMEN.append(f"Fuente: quitadas {len(agua)} caras de agua y {len(ast)} astillas")
+
+
+def g_fuente():
+    nueva_escena()
+    src = importar(P("Fuente", "Fuente.fbx"), P("Fuente", "Fuente-color.png"), "Fuente")
+    fuente_sin_agua(src)
+    exportar([src], P("Fuente", "Fuente_sin_agua.fbx"), anim=False)
+    lods = [lod(src, f"Fuente_LOD{i}", obj) for i, obj in enumerate([8000, 3200, 1300])]
+    src.hide_set(True); src.hide_render = True
+    RESUMEN.append(f"Fuente: tamaño {tuple(round(x, 3) for x in src.dimensions)}, tris {tris(src)} -> {[tris(o) for o in lods]}")
+    exportar(lods, P("Fuente", "Animados", "Fuente_LOD.fbx"), anim=False)
+    vista("Fuente", lods)
+
+
+def banderin(objetivos):
+    """Palo, travesaño, cuerdas y piedras fijos. La tela va atada arriba (travesaño) y a la izquierda (palo): los pesos crecen
+    con la distancia a esos dos lados, así la esquina libre es la que más ondea. La pluma cuelga de su cuerda."""
+    nueva_escena()
+    src = importar(P("Banderin", "Banderin.fbx"), P("Banderin", "Banderin-color.png"), "Banderin")
+    arm = esqueleto("Banderin", [
+        ("Raiz", None, (-0.17, 0, 0), (-0.17, 0, 0.3)),
+        ("Tela_1", "Raiz", (0.02, -0.035, 0.83), (0.02, -0.035, 0.88)),
+        ("Tela_2", "Tela_1", (0.08, -0.035, 0.72), (0.08, -0.035, 0.77)),
+        ("Tela_3", "Tela_2", (0.20, -0.035, 0.64), (0.20, -0.035, 0.69)),
+        ("Pluma", "Raiz", (-0.262, -0.02, 0.775), (-0.262, -0.02, 0.825))])
+    lods = []
+    for i, obj in enumerate(objetivos):
+        o = lod(src, f"Banderin_LOD{i}", obj)
+        co = coords(o); lab = islas(o)
+        x, z = co[:, 0], co[:, 2]
+        tela = lab == lab[int(np.argmax(np.where((z > 0.45) & (z < 0.65), x, -9)))]
+        assert 0.05 < tela.mean() < 0.5, f"tela: {tela.mean():.2f} de los vértices"
+        dv = 0.815 + 0.28 * x - z                  # distancia al travesaño (inclinado)
+        dh = x + 0.165                             # distancia al palo
+        s1 = smooth(0.0, 0.30, dv) * smooth(0.0, 0.34, dh) * tela
+        q = 0.75 * dv + 0.65 * dh                  # hacia la esquina libre
+        s2 = s1 * smooth(0.10, 0.45, q)
+        s3 = s2 * smooth(0.28, 0.62, q)
+        borde = np.interp(z, [0.40, 0.43, 0.49, 0.55, 0.61, 0.70, 0.73, 0.78], [-0.295, -0.29, -0.258, -0.246, -0.25, -0.259, -0.254, -0.25])
+        pl = (1 - smooth(0.715, 0.772, z)) * ((x < borde) & (z > 0.42) & ~tela)
+        pesar(o, arm, {"Raiz": 1 - s1 - pl, "Tela_1": s1 - s2, "Tela_2": s2 - s3, "Tela_3": s3, "Pluma": pl})
+        RESUMEN.append(f"Banderin_LOD{i}: tela {int(tela.sum())} vértices, pluma {int((pl > 0.5).sum())}")
+        assert (pl > 0.5).sum() > 15
+        lods.append(o)
+    src.hide_set(True); src.hide_render = True
+
+    def idle(t, T):
+        # onda que viaja del palo a la punta (cada hueso con retraso); el viento empuja siempre un poco hacia el mismo lado
+        # (huesos verticales: rx = adelante/atrás alrededor del travesaño, ry = giro sobre la vertical, como una bandera)
+        return {"Tela_1": (3.0 + ondas(5.0, 0.0, T / 2, t), ondas(2.5, 0.5, T / 2, t), 0),
+                "Tela_2": (2.0 + ondas(5.5, -1.1, T / 2, t), ondas(6.0, -0.9, T / 2, t), 0),
+                "Tela_3": (ondas(6.0, -2.2, T / 2, t), ondas(10.0, -2.0, T / 2, t), 0),
+                "Pluma": (2.0 + ondas(5.0, -0.6, T / 2, t), 0, 0)}
+    act = clip(arm, "Idle", 4.0, idle)
+    revisar("Banderin", lods[0], arm, [act], topes=(0.10, 0.16))   # es tela: cede más que una planta o una tabla
+    RESUMEN.append(f"Banderin: tamaño {tuple(round(x, 3) for x in src.dimensions)}, tris {tris(src)} -> {[tris(o) for o in lods]}, Idle 4 s")
+    exportar([arm] + lods, P("Banderin", "Animados", "Banderin_anim.fbx"))
+    vista("Banderin", lods)
+    for f in (1, 11, 21, 31, 41, 51):
+        vista("Banderin", lods[:1], arm, act, frame=f, extra=f"_f{f:02d}")
+
+
+def g_clasico():
+    def quiere(n): return not SOLO or n in SOLO
+    if quiere("Fuente"):
+        g_fuente()
+    if quiere("Banderin"):
+        banderin([5000, 2000, 800])
+    for n in range(1, 5):  # el 2 llegó con la malla del 3 repetida: entra solo en cuanto esté "Junco 2.fbx"
+        f, png = P("Juncos", f"Junco {n}.fbx"), P("Juncos", "Texturas", f"Junco {n}.png")
+        if not quiere(f"Junco{n}") or not (os.path.exists(f) and os.path.exists(png)):
+            continue
+        planta(f"Junco{n}", f, png, P("Juncos", "Animados", f"Junco{n}_anim.fbx"), [0.08, 0.38, 0.68],
+               [(0.05, 0.6), (0.25, 0.98), (0.48, 1.25)],
+               [("Idle_Viento", 3.8, viento_maiz(1.3 if n == 1 else 1.5), True), ("Sacudida", 0.9, sacudida_maiz, False)], [4500, 2000, 900])
+
+
+# ------------------------------------------------------------------ 1.3.1: abeja (rig y vuelo) y puente del río
+
+def abeja(objetivos):
+    """La cara queda mirando a -Y (adelante en Unity). Alas, antenas y bolitas son piezas sueltas: cada una sigue a un hueso sin
+    deformarse. El cuerpo y las patas son una sola malla: el abdomen se dobla con pesos suaves y cada pata tiene su hueso.
+    Huesos verticales: rx = cabeceo (+ = morro abajo), ry = giro, rz = balanceo hacia los lados."""
+    nueva_escena()
+    src = importar(P("Puente_Abeja", "Abeja.fbx"), P("Puente_Abeja", "Abeja-color.png"), "Abeja")
+    bpy.context.scene.render.fps = FPS; bpy.context.scene.render.fps_base = 1.0   # el importador de FBX pone 24
+    src.data.transform(Matrix.Rotation(math.radians(90), 4, "Z"))
+    co = coords(src)
+    pie = co[co[:, 2] < 0.04]
+    pies = {}
+    for n, sx, sy in (("DI", 1, -1), ("DD", -1, -1), ("TI", 1, 1), ("TD", -1, 1)):   # Delantera/Trasera, Izquierda/Derecha de la abeja
+        corte = float((pie[:, 1].min() + pie[:, 1].max()) / 2)
+        q = pie[(np.sign(pie[:, 0]) == sx) & (np.sign(pie[:, 1] - corte) == sy)]
+        assert len(q) > 10, f"pata {n}: {len(q)} vértices"
+        pies[n] = (float(q[:, 0].mean()), float(q[:, 1].mean()))
+    li = islas(src)
+    def caja(sel): c = co[sel]; return c.min(0), c.max(0)
+    piezas = []
+    for k in set(li.tolist()):
+        sel = li == k
+        lo, hi = caja(sel); piezas.append((k, int(sel.sum()), lo, hi))
+    ala = {s_: next(x for x in piezas if x[3][2] > 0.93 and np.sign(x[2][0] + x[3][0]) == s_) for s_ in (1, -1)}
+    def bisagra(x):   # centro del borde de abajo del ala
+        c = co[li == x[0]]; b = c[c[:, 2] < c[:, 2].min() + 0.05]; return b.mean(0)
+    huesos = [("Raiz", None, (0, 0, 0), (0, 0, 0.1)), ("Cuerpo", "Raiz", (0, -0.02, 0.33), (0, -0.02, 0.43)),
+              ("Abdomen", "Cuerpo", (0, 0.12, 0.33), (0, 0.12, 0.43))]
+    for s_, n in ((1, "I"), (-1, "D")):
+        b = bisagra(ala[s_]); huesos.append((f"Ala_{n}", "Cuerpo", tuple(b), (b[0], b[1], b[2] + 0.1)))
+        tallo = next(x for x in piezas if 0.58 < x[2][2] < 0.62 and x[3][2] < 0.83 and np.sign(x[2][0] + x[3][0]) == s_)
+        c = co[li == tallo[0]]; b = c[c[:, 2] < c[:, 2].min() + 0.04].mean(0)
+        huesos.append((f"Antena_{n}", "Cuerpo", tuple(b), (b[0], b[1], b[2] + 0.1)))
+    for n, (x, y) in pies.items():
+        huesos.append((f"Pata_{n}", "Cuerpo", (x * 0.92, y, 0.12), (x * 0.92, y, 0.22)))
+    arm = esqueleto("Abeja", huesos)
+
+    def campos(o):
+        c = coords(o); l = islas(o); n = len(c)
+        W = {h[0]: np.zeros(n) for h in huesos}
+        for k in set(l.tolist()):
+            sel = l == k; lo, hi = c[sel].min(0), c[sel].max(0); lado = "I" if lo[0] + hi[0] > 0 else "D"
+            if lo[2] > 0.45 and hi[2] > 0.92: W[f"Ala_{lado}"][sel] = 1
+            elif lo[2] > 0.55: W[f"Antena_{lado}"][sel] = 1
+            elif lo[2] > 0.25: W["Cuerpo"][sel] = 1                         # ojos y mofletes
+            else:
+                q = c[sel]; ab = smooth(-0.04, 0.46, q[:, 1])
+                resto = np.ones(len(q))
+                for m, (x, y) in pies.items():
+                    d = np.hypot(q[:, 0] - x, q[:, 1] - y)
+                    w = (1 - smooth(0.06, 0.20, d)) * (1 - smooth(0.03, 0.24, q[:, 2]))
+                    W[f"Pata_{m}"][sel] = w; resto -= w
+                resto = np.clip(resto, 0, 1)
+                W["Abdomen"][sel] = ab * resto; W["Cuerpo"][sel] = (1 - ab) * resto
+        return W
+    lods = []
+    for i, obj in enumerate(objetivos):
+        o = lod(src, f"Abeja_LOD{i}", obj); pesar(o, arm, campos(o)); lods.append(o)
+    src.hide_set(True); src.hide_render = True
+
+    def alas(t, hz, cerrado, abierto, desfase=0.0):
+        k = 0.5 - 0.5 * math.cos(2 * math.pi * (hz * t) + desfase)
+        a = cerrado + (abierto - cerrado) * k
+        giro = 10 * math.sin(2 * math.pi * hz * t + desfase)                 # el ala se tuerce al bajar, como un remo
+        return {"Ala_I": (giro, 0, -a), "Ala_D": (giro, 0, a)}
+
+    def patas(t, T, base, amp):
+        w = 2 * math.pi / T
+        return {f"Pata_{n}": (base + amp * math.sin(w * t + f), 0, 0) for n, f in (("DI", 0.0), ("DD", 0.7), ("TI", -0.9), ("TD", -0.2))}
+
+    def vuelo(t, T):          # en el sitio: sube y baja, mece el abdomen
+        w = 2 * math.pi / T
+        r = alas(t, 7.5, 2, 62)
+        r.update(patas(t, T, 3, 4))
+        r["Cuerpo"] = ((3 + 3 * math.sin(w * t + 0.5), 0, 2.5 * math.sin(w * t)), (0, 0.035 * math.sin(2 * w * t), 0))
+        r["Abdomen"] = (-4 + 5 * math.sin(2 * w * t - 0.9), 3 * math.sin(w * t - 0.6), 0)
+        for n, f in (("I", 0.0), ("D", 0.5)): r[f"Antena_{n}"] = (6 * math.sin(2 * w * t - 1.2 + f), 0, 3 * math.sin(w * t + f))
+        return r
+
+    def avance(t, T):         # inclinada hacia delante, patas y antenas hacia atrás
+        w = 2 * math.pi / T
+        r = alas(t, 7.5, 5, 66)
+        r.update(patas(t, T, -8, 2.5))
+        r["Cuerpo"] = ((15 + 1.5 * math.sin(2 * w * t), 0, 2 * math.sin(w * t)), (0, 0.012 * math.sin(2 * w * t), 0))
+        r["Abdomen"] = (-5 + 3 * math.sin(2 * w * t - 0.8), 0, 0)
+        for n, f in (("I", 0.0), ("D", 0.4)): r[f"Antena_{n}"] = (-14 + 3 * math.sin(2 * w * t + f), 0, 0)
+        return r
+
+    def posada(t, T):         # bebe de la flor: baja el morro dos veces; las alas descansan y dan una sacudida corta
+        w = 2 * math.pi / T
+        bebe = smooth(0.1, 0.22, t / T) * (1 - smooth(0.42, 0.52, t / T)); bebe = float(bebe)
+        e = float(smooth(0.66, 0.70, t / T) * (1 - smooth(0.80, 0.86, t / T)))
+        a = 5 + 3 * math.sin(w * t) + e * (22 - 22 * math.cos(2 * math.pi * 7.5 * t))
+        r = {"Ala_I": (0, 0, -a), "Ala_D": (0, 0, a)}
+        r["Cuerpo"] = ((8 * bebe + 2 * bebe * math.sin(6 * w * t), 0, 0), (0, 0, 0))
+        r["Abdomen"] = (-5 * bebe + 3.5 * math.sin(4 * w * t), 4 * math.sin(w * t), 0)
+        for n, f in (("I", 0.0), ("D", 0.9)): r[f"Antena_{n}"] = (12 * bebe + 5 * math.sin(3 * w * t + f), 0, 3 * math.sin(2 * w * t + f))
+        for n in ("DI", "DD", "TI", "TD"): r[f"Pata_{n}"] = (-6 * bebe, 0, 0)  # los pies siguen en la flor
+        return r
+
+    def enfado(t, T):         # zumba de lado a lado con el aguijón hacia delante
+        w = 2 * math.pi / T
+        r = alas(t, 7.5, 0, 70)
+        r.update(patas(t, T / 2, 2, 4))
+        r["Cuerpo"] = ((-12 + 4 * math.sin(2 * w * t), 9 * math.sin(2 * w * t), 8 * math.sin(2 * w * t + 0.6)), (0.03 * math.sin(2 * w * t), 0.02 * math.sin(4 * w * t), 0))
+        r["Abdomen"] = (-5 + 2 * math.sin(4 * w * t), -2 * math.sin(2 * w * t), 0)
+        for n, f in (("I", 0.0), ("D", 0.3)): r[f"Antena_{n}"] = (16 + 4 * math.sin(4 * w * t + f), 0, 0)
+        return r
+    acts = [clip(arm, "Vuelo", 2.0, vuelo), clip(arm, "Avance", 0.8, avance), clip(arm, "Posada", 4.0, posada), clip(arm, "Enfado", 1.2, enfado)]
+    revisar("Abeja", lods[0], arm, acts, topes=(0.14, 0.24))   # cuerpo blando de plastilina: el abdomen cede en el pliegue
+    RESUMEN.append(f"Abeja: tris {tris(src)} -> {[tris(o) for o in lods]}, patas {pies}")
+    arm.animation_data.action = acts[0]
+    exportar([arm] + lods, P("Puente_Abeja", "Animados", "Abeja_anim.fbx"))
+    vista("Abeja", lods, arm, acts[0], frame=1)
+    for a_ in acts:
+        for f in (1, 3, 5, 12, 20):
+            vista("Abeja", lods[:1], arm, a_, frame=min(f, int(a_.frame_range[1])), extra=f"_{a_.name}_{f:02d}")
+
+
+def g_puenteabeja():
+    def quiere(n): return not SOLO or n in SOLO
+    if quiere("Abeja"):
+        abeja([3200, 1500, 800])
+    if quiere("Puente"):
+        estatico("Puente", P("Puente_Abeja", "Puente.fbx"), P("Puente_Abeja", "Puente-color.png"), P("Puente_Abeja", "Animados", "Puente_LOD.fbx"), [9000, 4400, 2600])
 
 
 for g in GRUPOS:

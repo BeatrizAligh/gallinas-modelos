@@ -1,0 +1,48 @@
+{
+ "nombre": "MaquinaGaseosa",
+ "textura": "MaquinaGaseosa-color.png",
+ "piezas": [
+  {
+   "nombre": "Maquina",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.4788,
+    0.5,
+    0.9
+   ],
+   "tris": [
+    4478,
+    3938,
+    2238
+   ]
+  },
+  {
+   "nombre": "ManivelaGaseosa",
+   "pivote": [
+    0.245,
+    -0.025,
+    0.389
+   ],
+   "padre": "Maquina",
+   "movil": true,
+   "nota": "Gira 360 grados alrededor del eje horizontal X para servir la gaseosa.",
+   "tam": [
+    0.128,
+    0.1004,
+    0.226
+   ],
+   "tris": [
+    900,
+    494,
+    402
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "nombre": "Pesebre",
+ "textura": "Pesebre-color.png",
+ "piezas": [
+  {
+   "nombre": "Pesebre",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.4,
+    0.6,
+    0.65
+   ],
+   "tris": [
+    2200,
+    990,
+    554
+   ]
+  },
+  {
+   "nombre": "HenoPesebre",
+   "pivote": [
+    0.0,
+    0.0,
+    0.363
+   ],
+   "padre": "Pesebre",
+   "movil": true,
+   "nota": "Reducir la escala local Z de 1 a 0,02 desde el fondo y ocultar al terminar de comer.",
+   "tam": [
+    1.1733,
+    0.3964,
+    0.2998
+   ],
+   "tris": [
+    2244,
+    1614,
+    644
+   ]
+  }
+ ]
+}

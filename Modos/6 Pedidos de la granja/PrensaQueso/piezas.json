@@ -1,0 +1,90 @@
+{
+ "nombre": "PrensaQueso",
+ "textura": "PrensaQueso-color.png",
+ "piezas": [
+  {
+   "nombre": "Prensa",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.7326,
+    0.5566,
+    0.5625
+   ],
+   "tris": [
+    2568,
+    1292,
+    738
+   ]
+  },
+  {
+   "nombre": "MoldeQueso",
+   "pivote": [
+    0.0,
+    0.0,
+    0.102
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.4,
+    0.4,
+    0.201
+   ],
+   "tris": [
+    1968,
+    884,
+    494
+   ]
+  },
+  {
+   "nombre": "TornilloPrensa",
+   "pivote": [
+    0.0,
+    0.0,
+    0.502
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Gira en sentido horario visto desde arriba sobre Z y desciende 0,18 m en 4,5 vueltas.",
+   "tam": [
+    0.52,
+    0.297,
+    0.495
+   ],
+   "tris": [
+    2208,
+    992,
+    496
+   ]
+  },
+  {
+   "nombre": "CuencoSuero",
+   "pivote": [
+    0.0,
+    -0.34,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.2,
+    0.2,
+    0.081
+   ],
+   "tris": [
+    640,
+    288,
+    114
+   ]
+  }
+ ]
+}

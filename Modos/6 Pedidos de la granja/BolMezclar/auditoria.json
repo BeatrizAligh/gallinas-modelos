@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Bol: [0.62, 0.62, 0.34] m, base z=-0.000",
+  "Bol: tris [1680, 756, 302]",
+  "CucharaMezclar: [0.26, 0.148, 0.467] m, base z=-0.099",
+  "CucharaMezclar: tris [850, 382, 152]",
+  "MezclaBol: [0.5, 0.5, 0.074] m, base z=-0.038",
+  "MezclaBol: tris [848, 380, 152]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: bol turquesa con borde crema hueco, cuchara y masa en espiral fieles al concept"
+}

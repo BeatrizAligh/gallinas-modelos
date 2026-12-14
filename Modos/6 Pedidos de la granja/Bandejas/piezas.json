@@ -1,0 +1,48 @@
+{
+ "nombre": "Bandejas",
+ "textura": "Bandejas-color.png",
+ "piezas": [
+  {
+   "nombre": "PilaBandejas",
+   "pivote": [
+    -0.246,
+    0.023,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.62,
+    0.42,
+    0.348
+   ],
+   "tris": [
+    2384,
+    1340,
+    686
+   ]
+  },
+  {
+   "nombre": "PanoBandejas",
+   "pivote": [
+    0.0,
+    -0.46,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.3,
+    0.204,
+    0.316
+   ],
+   "tris": [
+    608,
+    272,
+    152
+   ]
+  }
+ ]
+}

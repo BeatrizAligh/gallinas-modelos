@@ -1,0 +1,16 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "Prensa: [0.733, 0.557, 0.562] m, base z=-0.000",
+  "Prensa: tris [2568, 1292, 738]",
+  "MoldeQueso: [0.4, 0.4, 0.201] m, base z=-0.000",
+  "MoldeQueso: tris [1968, 884, 494]",
+  "TornilloPrensa: [0.52, 0.297, 0.495] m, base z=-0.147",
+  "TornilloPrensa: tris [2208, 992, 496]",
+  "CuencoSuero: [0.2, 0.2, 0.081] m, base z=-0.000",
+  "CuencoSuero: tris [640, 288, 114]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: prensa con tornillo, cubo con aros y cuenco coinciden con el concept"
+}

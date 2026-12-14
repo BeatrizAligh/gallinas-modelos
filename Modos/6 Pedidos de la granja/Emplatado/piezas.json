@@ -1,0 +1,69 @@
+{
+ "nombre": "Emplatado",
+ "textura": "Emplatado-color.png",
+ "piezas": [
+  {
+   "nombre": "PilaPlatos",
+   "pivote": [
+    -0.51,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.42,
+    0.42,
+    0.246
+   ],
+   "tris": [
+    1984,
+    892,
+    498
+   ]
+  },
+  {
+   "nombre": "Mantel",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.52,
+    0.52,
+    0.012
+   ],
+   "tris": [
+    508,
+    228,
+    90
+   ]
+  },
+  {
+   "nombre": "Campanilla",
+   "pivote": [
+    0.405,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Desplazar la isla Boton 12 mm en -Z y devolverla en +Z, con la base fija.",
+   "tam": [
+    0.2,
+    0.2,
+    0.167
+   ],
+   "tris": [
+    1184,
+    532,
+    298
+   ]
+  }
+ ]
+}

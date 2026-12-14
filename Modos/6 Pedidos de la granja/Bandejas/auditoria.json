@@ -1,0 +1,12 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "PilaBandejas: [0.62, 0.42, 0.348] m, base z=-0.000",
+  "PilaBandejas: tris [2384, 1340, 686]",
+  "PanoBandejas: [0.3, 0.204, 0.316] m, base z=-0.300",
+  "PanoBandejas: tris [608, 272, 152]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-13: pila de bandejas con asas azules y paño con planta fieles al concept"
+}
