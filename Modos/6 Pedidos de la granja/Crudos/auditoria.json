@@ -1,0 +1,30 @@
+{
+ "mal": [],
+ "ojo": [
+  "maiz: 0.6 % de caras coplanares encimadas (posible parpadeo)"
+ ],
+ "datos": [
+  "textura 2048x2048",
+  "maiz: [0.252, 0.267, 0.193] m, base z=0.000",
+  "maiz: tris [1968, 1106, 442]",
+  "zanahoria: [0.256, 0.284, 0.167] m, base z=0.000",
+  "zanahoria: tris [1736, 780, 498]",
+  "papa: [0.182, 0.182, 0.141] m, base z=-0.000",
+  "papa: tris [1814, 816, 326]",
+  "lechuga: [0.26, 0.254, 0.183] m, base z=-0.000",
+  "lechuga: tris [1968, 1238, 494]",
+  "tomate: [0.2, 0.205, 0.193] m, base z=0.000",
+  "tomate: tris [1800, 1134, 518]",
+  "cebolla: [0.2, 0.203, 0.215] m, base z=-0.000",
+  "cebolla: tris [1952, 1228, 438]",
+  "girasol: [0.28, 0.28, 0.107] m, base z=0.000",
+  "girasol: tris [1824, 1312, 458]",
+  "huevo: [0.14, 0.14, 0.17] m, base z=0.000",
+  "huevo: tris [1848, 830, 332]",
+  "leche: [0.176, 0.147, 0.2] m, base z=-0.000",
+  "leche: tris [2028, 912, 510]",
+  "manzana: [0.2, 0.199, 0.214] m, base z=-0.000",
+  "manzana: tris [1760, 792, 316]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: tras rehacer las hojas, maiz ya no tiene caras del revés (mal vacío, sin rojos en vista_control), brácteas abiertas con la punta sin doblar y granos visibles; las 10 piezas están completas, limpias y con LODs fieles (maiz y zanahoria miden 0,32 m reales girados 45°); el 0,6 % coplanar del maíz no se nota."
+}

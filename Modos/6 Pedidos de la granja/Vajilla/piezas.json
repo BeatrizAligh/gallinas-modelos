@@ -1,0 +1,174 @@
+{
+ "nombre": "Vajilla",
+ "textura": "Vajilla-color.png",
+ "piezas": [
+  {
+   "nombre": "quemado",
+   "pivote": [
+    -0.45,
+    0.45,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.24,
+    0.2158,
+    0.1751
+   ],
+   "tris": [
+    1470,
+    1086,
+    632
+   ]
+  },
+  {
+   "nombre": "pringue",
+   "pivote": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.26,
+    0.2152,
+    0.1588
+   ],
+   "tris": [
+    1558,
+    1152,
+    1070
+   ]
+  },
+  {
+   "nombre": "estropeado",
+   "pivote": [
+    0.45,
+    0.45,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.28,
+    0.28,
+    0.271
+   ],
+   "tris": [
+    1740,
+    1440,
+    1196
+   ]
+  },
+  {
+   "nombre": "plato",
+   "pivote": [
+    -0.45,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.42,
+    0.42,
+    0.04
+   ],
+   "tris": [
+    1360,
+    1006,
+    584
+   ]
+  },
+  {
+   "nombre": "cuenco",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.3,
+    0.3,
+    0.153
+   ],
+   "tris": [
+    1680,
+    1242,
+    722
+   ]
+  },
+  {
+   "nombre": "vaso_agua",
+   "pivote": [
+    0.45,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.14,
+    0.14,
+    0.18
+   ],
+   "tris": [
+    1688,
+    1248,
+    724
+   ]
+  },
+  {
+   "nombre": "vaso",
+   "pivote": [
+    0.45,
+    -0.48,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.14,
+    0.14,
+    0.18
+   ],
+   "tris": [
+    1368,
+    1012,
+    588
+   ]
+  },
+  {
+   "nombre": "caja_comida",
+   "pivote": [
+    -0.225,
+    -0.48,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se recoge desde la base en +Z hasta la mano, gira libremente con ella en XYZ y baja en -Z al soltarla.",
+   "tam": [
+    0.55,
+    0.4,
+    0.22
+   ],
+   "tris": [
+    1052,
+    778,
+    722
+   ]
+  }
+ ]
+}

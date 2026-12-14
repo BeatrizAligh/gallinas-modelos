@@ -1,0 +1,48 @@
+{
+ "nombre": "LibroRecetas",
+ "textura": "LibroRecetas-color.png",
+ "piezas": [
+  {
+   "nombre": "LibroCerrado",
+   "pivote": [
+    -0.26,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.42,
+    0.32,
+    0.1
+   ],
+   "tris": [
+    2684,
+    1206,
+    772
+   ]
+  },
+  {
+   "nombre": "LibroAbierto",
+   "pivote": [
+    0.32,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.62,
+    0.42,
+    0.1051
+   ],
+   "tris": [
+    2444,
+    1758,
+    702
+   ]
+  }
+ ]
+}

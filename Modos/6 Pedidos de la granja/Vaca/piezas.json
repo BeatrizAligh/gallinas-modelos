@@ -1,0 +1,69 @@
+{
+ "nombre": "Vaca",
+ "textura": "Vaca-color.png",
+ "piezas": [
+  {
+   "nombre": "Vaca",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.2231,
+    2.1003,
+    1.5
+   ],
+   "tris": [
+    8910,
+    5612,
+    2564
+   ]
+  },
+  {
+   "nombre": "Collar",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": "Vaca",
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.808,
+    0.6117,
+    0.6559
+   ],
+   "tris": [
+    640,
+    288,
+    114
+   ]
+  },
+  {
+   "nombre": "Cencerro",
+   "pivote": [
+    0.0,
+    -0.805,
+    0.606
+   ],
+   "padre": "Collar",
+   "movil": true,
+   "nota": "Balancea sobre el eje Y local de -15 a 15 grados.",
+   "tam": [
+    0.226,
+    0.228,
+    0.2737
+   ],
+   "tris": [
+    848,
+    380,
+    190
+   ]
+  }
+ ]
+}

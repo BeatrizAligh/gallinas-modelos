@@ -1,0 +1,26 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 2048x2048",
+  "manzana_p: [0.26, 0.218, 0.13] m, base z=-0.000",
+  "manzana_p: tris [2060, 1338, 926]",
+  "zanahoria_p: [0.26, 0.23, 0.13] m, base z=-0.000",
+  "zanahoria_p: tris [2060, 1338, 1158]",
+  "papa_p: [0.26, 0.253, 0.13] m, base z=-0.000",
+  "papa_p: tris [1128, 732, 506]",
+  "lechuga_p: [0.26, 0.254, 0.13] m, base z=-0.000",
+  "lechuga_p: tris [2112, 1920, 1330]",
+  "tomate_p: [0.26, 0.224, 0.13] m, base z=-0.000",
+  "tomate_p: tris [2124, 1724, 1528]",
+  "cebolla_p: [0.26, 0.234, 0.13] m, base z=-0.000",
+  "cebolla_p: tris [2176, 1414, 978]",
+  "maiz_p: [0.26, 0.266, 0.13] m, base z=-0.000",
+  "maiz_p: tris [2208, 1606, 1588]",
+  "harina: [0.2, 0.202, 0.24] m, base z=-0.000",
+  "harina: tris [2076, 1348, 934]",
+  "masa: [0.2, 0.201, 0.185] m, base z=-0.000",
+  "masa: tris [1296, 842, 582]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: los 9 montoncitos (manzana, zanahoria, papa, lechuga, tomate, cebolla en aros, maíz, saquito de harina, bola de masa) compactos, apoyados y sin caras rotas, fieles al concept."
+}

@@ -1,0 +1,69 @@
+{
+ "nombre": "PuestoRiego",
+ "textura": "PuestoRiego-color.png",
+ "piezas": [
+  {
+   "nombre": "PuestoRiego",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.1505,
+    1.1895,
+    2.0
+   ],
+   "tris": [
+    5998,
+    4798,
+    3452
+   ]
+  },
+  {
+   "nombre": "LlaveGrifo",
+   "pivote": [
+    -0.5211,
+    -0.7717,
+    0.964
+   ],
+   "padre": "PuestoRiego",
+   "movil": true,
+   "nota": "Gira sobre su eje Z local de 0 a 90 grados para abrir y vuelve a 0 para cerrar.",
+   "tam": [
+    0.2895,
+    0.2895,
+    0.131
+   ],
+   "tris": [
+    488,
+    244,
+    196
+   ]
+  },
+  {
+   "nombre": "Regadera",
+   "pivote": [
+    0.413,
+    -0.276,
+    0.789
+   ],
+   "padre": "PuestoRiego",
+   "movil": true,
+   "nota": "Se eleva en Z para descolgarla y se inclina hasta 65 grados sobre Y local al regar.",
+   "tam": [
+    0.4492,
+    0.3598,
+    0.4504
+   ],
+   "tris": [
+    2028,
+    1014,
+    730
+   ]
+  }
+ ]
+}

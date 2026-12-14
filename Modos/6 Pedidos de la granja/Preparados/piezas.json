@@ -1,0 +1,195 @@
+{
+ "nombre": "Preparados",
+ "textura": "Preparados-color.png",
+ "piezas": [
+  {
+   "nombre": "zumo",
+   "pivote": [
+    -0.38,
+    0.4,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.14,
+    0.14,
+    0.23
+   ],
+   "tris": [
+    2228,
+    1558,
+    1252
+   ]
+  },
+  {
+   "nombre": "aceite",
+   "pivote": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.176,
+    0.1302,
+    0.25
+   ],
+   "tris": [
+    2332,
+    1630,
+    1468
+   ]
+  },
+  {
+   "nombre": "papa_ap",
+   "pivote": [
+    0.38,
+    0.4,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.3,
+    0.3,
+    0.1882
+   ],
+   "tris": [
+    2368,
+    2070,
+    1704
+   ]
+  },
+  {
+   "nombre": "cuajada",
+   "pivote": [
+    -0.38,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.3,
+    0.3,
+    0.1776
+   ],
+   "tris": [
+    2324,
+    1820,
+    1462
+   ]
+  },
+  {
+   "nombre": "mantequilla",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.28,
+    0.1778,
+    0.133
+   ],
+   "tris": [
+    1376,
+    962,
+    618
+   ]
+  },
+  {
+   "nombre": "mezcla_pericos",
+   "pivote": [
+    0.38,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.3,
+    0.3,
+    0.144
+   ],
+   "tris": [
+    2334,
+    1828,
+    1680
+   ]
+  },
+  {
+   "nombre": "hogao",
+   "pivote": [
+    -0.38,
+    -0.4,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.3,
+    0.3,
+    0.1452
+   ],
+   "tris": [
+    2368,
+    1854,
+    1704
+   ]
+  },
+  {
+   "nombre": "arepa_frita",
+   "pivote": [
+    0.0,
+    -0.4,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.28,
+    0.28,
+    0.06
+   ],
+   "tris": [
+    1144,
+    800,
+    514
+   ]
+  },
+  {
+   "nombre": "arepa_abierta",
+   "pivote": [
+    0.38,
+    -0.4,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta desde la base por +Z hasta la mano y gira libremente con ella.",
+   "tam": [
+    0.3,
+    0.2433,
+    0.1119
+   ],
+   "tris": [
+    2200,
+    1540,
+    1108
+   ]
+  }
+ ]
+}

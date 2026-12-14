@@ -1,0 +1,195 @@
+{
+ "nombre": "PlatosA",
+ "textura": "PlatosA-color.png",
+ "piezas": [
+  {
+   "nombre": "huevo_frito",
+   "pivote": [
+    -0.44,
+    0.43,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.3137,
+    0.2844,
+    0.071
+   ],
+   "tris": [
+    2360,
+    1062,
+    592
+   ]
+  },
+  {
+   "nombre": "mazorca_asada",
+   "pivote": [
+    0.0,
+    0.43,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.3141,
+    0.2609,
+    0.1463
+   ],
+   "tris": [
+    2300,
+    1034,
+    414
+   ]
+  },
+  {
+   "nombre": "mazorca_ahumada",
+   "pivote": [
+    0.44,
+    0.43,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.3141,
+    0.2609,
+    0.167
+   ],
+   "tris": [
+    2488,
+    1118,
+    714
+   ]
+  },
+  {
+   "nombre": "ensalada",
+   "pivote": [
+    -0.44,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.3,
+    0.3,
+    0.1767
+   ],
+   "tris": [
+    2464,
+    1384,
+    708
+   ]
+  },
+  {
+   "nombre": "arepa",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.2988,
+    0.2983,
+    0.073
+   ],
+   "tris": [
+    1668,
+    750,
+    300
+   ]
+  },
+  {
+   "nombre": "gaseosa",
+   "pivote": [
+    0.44,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.2091,
+    0.14,
+    0.23
+   ],
+   "tris": [
+    2480,
+    1784,
+    712
+   ]
+  },
+  {
+   "nombre": "queso",
+   "pivote": [
+    -0.44,
+    -0.43,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.3093,
+    0.2711,
+    0.112
+   ],
+   "tris": [
+    2040,
+    918,
+    366
+   ]
+  },
+  {
+   "nombre": "papas_fritas",
+   "pivote": [
+    0.0,
+    -0.43,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.2868,
+    0.2572,
+    0.13
+   ],
+   "tris": [
+    2068,
+    1302,
+    594
+   ]
+  },
+  {
+   "nombre": "pericos",
+   "pivote": [
+    0.44,
+    -0.43,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta entera en +Z desde la base hasta la mano y sigue su giro libre en los tres ejes.",
+   "tam": [
+    0.3,
+    0.3,
+    0.184
+   ],
+   "tris": [
+    2390,
+    1720,
+    688
+   ]
+  }
+ ]
+}

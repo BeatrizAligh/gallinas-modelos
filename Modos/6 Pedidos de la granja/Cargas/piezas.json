@@ -1,0 +1,132 @@
+{
+ "nombre": "Cargas",
+ "textura": "Cargas-color.png",
+ "piezas": [
+  {
+   "nombre": "agua",
+   "pivote": [
+    -0.64,
+    0.37,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta en +Z desde la base hasta las manos y se traslada entera con el jugador.",
+   "tam": [
+    0.36,
+    0.36,
+    0.42
+   ],
+   "tris": [
+    2130,
+    1320,
+    856
+   ]
+  },
+  {
+   "nombre": "saco_maiz",
+   "pivote": [
+    0.0,
+    0.37,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta en +Z desde la base hasta las manos y se traslada entera con el jugador.",
+   "tam": [
+    0.42,
+    0.399,
+    0.5
+   ],
+   "tris": [
+    3028,
+    1876,
+    1744
+   ]
+  },
+  {
+   "nombre": "paca_heno",
+   "pivote": [
+    0.68,
+    0.37,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta en +Z desde la base hasta las manos y se traslada entera con el jugador.",
+   "tam": [
+    0.55,
+    0.35,
+    0.35
+   ],
+   "tris": [
+    2708,
+    2348,
+    1362
+   ]
+  },
+  {
+   "nombre": "lena",
+   "pivote": [
+    -0.64,
+    -0.37,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta en +Z desde la base hasta las manos y se traslada entera con el jugador.",
+   "tam": [
+    0.417,
+    0.5,
+    0.382
+   ],
+   "tris": [
+    2112,
+    1466,
+    1064
+   ]
+  },
+  {
+   "nombre": "cesta",
+   "pivote": [
+    0.0,
+    -0.37,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta en +Z desde la base hasta las manos y se traslada entera con el jugador.",
+   "tam": [
+    0.42,
+    0.42,
+    0.425
+   ],
+   "tris": [
+    2702,
+    1674,
+    1088
+   ]
+  },
+  {
+   "nombre": "bandeja",
+   "pivote": [
+    0.68,
+    -0.37,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta en +Z desde la base hasta las manos y se traslada entera con el jugador.",
+   "tam": [
+    0.75,
+    0.45,
+    0.16
+   ],
+   "tris": [
+    1484,
+    1150,
+    746
+   ]
+  }
+ ]
+}

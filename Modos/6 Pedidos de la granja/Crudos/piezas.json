@@ -1,0 +1,216 @@
+{
+ "nombre": "Crudos",
+ "textura": "Crudos-color.png",
+ "piezas": [
+  {
+   "nombre": "maiz",
+   "pivote": [
+    -0.36,
+    0.36,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.2521,
+    0.2668,
+    0.1933
+   ],
+   "tris": [
+    1968,
+    1106,
+    442
+   ]
+  },
+  {
+   "nombre": "zanahoria",
+   "pivote": [
+    0.0,
+    0.36,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.2563,
+    0.2844,
+    0.1674
+   ],
+   "tris": [
+    1736,
+    780,
+    498
+   ]
+  },
+  {
+   "nombre": "papa",
+   "pivote": [
+    0.36,
+    0.36,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.1819,
+    0.1817,
+    0.1409
+   ],
+   "tris": [
+    1814,
+    816,
+    326
+   ]
+  },
+  {
+   "nombre": "lechuga",
+   "pivote": [
+    -0.36,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.26,
+    0.2543,
+    0.1829
+   ],
+   "tris": [
+    1968,
+    1238,
+    494
+   ]
+  },
+  {
+   "nombre": "tomate",
+   "pivote": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.2,
+    0.2049,
+    0.1927
+   ],
+   "tris": [
+    1800,
+    1134,
+    518
+   ]
+  },
+  {
+   "nombre": "cebolla",
+   "pivote": [
+    0.36,
+    0.0,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.2,
+    0.2034,
+    0.2155
+   ],
+   "tris": [
+    1952,
+    1228,
+    438
+   ]
+  },
+  {
+   "nombre": "girasol",
+   "pivote": [
+    -0.36,
+    -0.36,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.28,
+    0.28,
+    0.1067
+   ],
+   "tris": [
+    1824,
+    1312,
+    458
+   ]
+  },
+  {
+   "nombre": "huevo",
+   "pivote": [
+    0.0,
+    -0.36,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.1397,
+    0.1397,
+    0.17
+   ],
+   "tris": [
+    1848,
+    830,
+    332
+   ]
+  },
+  {
+   "nombre": "leche",
+   "pivote": [
+    0.36,
+    -0.36,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.1764,
+    0.1471,
+    0.2
+   ],
+   "tris": [
+    2028,
+    912,
+    510
+   ]
+  },
+  {
+   "nombre": "manzana",
+   "pivote": [
+    0.0,
+    -0.72,
+    0.0
+   ],
+   "padre": null,
+   "movil": true,
+   "nota": "Se levanta por +Z desde la base y gira libremente en la mano sobre X, Y y Z.",
+   "tam": [
+    0.2,
+    0.1988,
+    0.2142
+   ],
+   "tris": [
+    1760,
+    792,
+    316
+   ]
+  }
+ ]
+}

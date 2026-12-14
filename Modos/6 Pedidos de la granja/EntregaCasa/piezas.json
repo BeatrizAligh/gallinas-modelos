@@ -1,0 +1,69 @@
+{
+ "nombre": "EntregaCasa",
+ "textura": "EntregaCasa-color.png",
+ "piezas": [
+  {
+   "nombre": "Alfombra",
+   "pivote": [
+    0.0,
+    -0.57,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    2.0,
+    1.3,
+    0.04
+   ],
+   "tris": [
+    1012,
+    556,
+    508
+   ]
+  },
+  {
+   "nombre": "CajaEntrega",
+   "pivote": [
+    -0.58,
+    0.51,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.8,
+    0.6,
+    0.55
+   ],
+   "tris": [
+    2152,
+    1892,
+    1548
+   ]
+  },
+  {
+   "nombre": "CartelEntrega",
+   "pivote": [
+    0.65,
+    0.36,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.962,
+    0.5072,
+    1.5
+   ],
+   "tris": [
+    2148,
+    1180,
+    1080
+   ]
+  }
+ ]
+}

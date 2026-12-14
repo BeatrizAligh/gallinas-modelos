@@ -1,0 +1,30 @@
+{
+ "mal": [],
+ "ojo": [
+  "papa_ap: 0.3 % de caras coplanares encimadas (posible parpadeo)",
+  "cuajada: 3.1 % de caras coplanares encimadas (posible parpadeo)",
+  "mezcla_pericos: 5.8 % de caras coplanares encimadas (posible parpadeo)"
+ ],
+ "datos": [
+  "textura 2048x2048",
+  "zumo: [0.14, 0.14, 0.23] m, base z=-0.000",
+  "zumo: tris [2228, 1558, 1252]",
+  "aceite: [0.176, 0.13, 0.25] m, base z=-0.000",
+  "aceite: tris [2332, 1630, 1468]",
+  "papa_ap: [0.3, 0.3, 0.188] m, base z=-0.000",
+  "papa_ap: tris [2368, 2070, 1704]",
+  "cuajada: [0.3, 0.3, 0.178] m, base z=-0.000",
+  "cuajada: tris [2324, 1820, 1462]",
+  "mantequilla: [0.28, 0.178, 0.133] m, base z=-0.000",
+  "mantequilla: tris [1376, 962, 618]",
+  "mezcla_pericos: [0.3, 0.3, 0.144] m, base z=-0.000",
+  "mezcla_pericos: tris [2334, 1828, 1680]",
+  "hogao: [0.3, 0.3, 0.145] m, base z=-0.000",
+  "hogao: tris [2368, 1854, 1704]",
+  "arepa_frita: [0.28, 0.28, 0.06] m, base z=-0.000",
+  "arepa_frita: tris [1144, 800, 514]",
+  "arepa_abierta: [0.3, 0.243, 0.112] m, base z=-0.000",
+  "arepa_abierta: tris [2200, 1540, 1108]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: los 9 preparados (zumo, aceite, puré, cuajada, mantequilla, pericos, hogao, arepa frita y arepa abierta) fieles al concept, sin caras rotas; los avisos coplanares (hasta 5,8 % en mezcla_pericos) son superficies de comida y no se notan."
+}

@@ -1,0 +1,14 @@
+{
+ "mal": [],
+ "ojo": [],
+ "datos": [
+  "textura 1024x1024",
+  "MesitaAgua: [0.9, 0.7, 0.609] m, base z=-0.000",
+  "MesitaAgua: tris [2684, 1930, 772]",
+  "Jarra: [0.363, 0.302, 0.34] m, base z=-0.252",
+  "Jarra: tris [1688, 758, 422]",
+  "AguaJarra: [0.202, 0.18, 0.009] m, base z=-0.009",
+  "AguaJarra: tris [128, 60, 60]"
+ ],
+ "revisado": "APROBADO por el auditor 2026-12-14: mesita naranja con 3 vasos con agua, jarra azul hueca con adorno crema y AguaJarra aparte, fieles al concept; el LOD2 de la jarra queda algo facetado pero aceptable."
+}

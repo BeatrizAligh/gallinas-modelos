@@ -1,0 +1,132 @@
+{
+ "nombre": "PuntosRecogida",
+ "textura": "PuntosRecogida-color.png",
+ "piezas": [
+  {
+   "nombre": "PilaSacos",
+   "pivote": [
+    -0.64,
+    0.53,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.1,
+    0.8779,
+    0.9428
+   ],
+   "tris": [
+    3598,
+    2590,
+    808
+   ]
+  },
+  {
+   "nombre": "PilaLena",
+   "pivote": [
+    0.62,
+    0.53,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    1.3,
+    1.1151,
+    0.684
+   ],
+   "tris": [
+    2160,
+    1360,
+    484
+   ]
+  },
+  {
+   "nombre": "NidoHuevos",
+   "pivote": [
+    -0.63,
+    -0.64,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.8,
+    0.7903,
+    0.2425
+   ],
+   "tris": [
+    1964,
+    1236,
+    564
+   ]
+  },
+  {
+   "nombre": "CestoGirasol",
+   "pivote": [
+    0.57,
+    -0.64,
+    0.0
+   ],
+   "padre": null,
+   "movil": false,
+   "nota": "",
+   "tam": [
+    0.8,
+    0.8,
+    0.3096
+   ],
+   "tris": [
+    2224,
+    1000,
+    448
+   ]
+  },
+  {
+   "nombre": "HuevoNido",
+   "pivote": [
+    -0.74,
+    -0.73,
+    0.048
+   ],
+   "padre": "NidoHuevos",
+   "movil": true,
+   "nota": "Sube 0,25 m por +Z desde la base y desaparece al recogerlo.",
+   "tam": [
+    0.152,
+    0.152,
+    0.2
+   ],
+   "tris": [
+    384,
+    172,
+    68
+   ]
+  },
+  {
+   "nombre": "GirasolCesto",
+   "pivote": [
+    0.462,
+    -0.74,
+    0.039
+   ],
+   "padre": "CestoGirasol",
+   "movil": true,
+   "nota": "Se eleva 0,32 m en +Z desde la base y desaparece al recogerlo.",
+   "tam": [
+    0.26,
+    0.2595,
+    0.0969
+   ],
+   "tris": [
+    1178,
+    848,
+    338
+   ]
+  }
+ ]
+}
